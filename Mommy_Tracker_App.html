@@ -1,0 +1,1391 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mommy Radar</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ---------- DIGITAL CLOCK FONTS (DSEG) ---------- */
+  @font-face{font-family:'DSEG14';font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Regular.woff2') format('woff2'),
+        url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Regular.woff') format('woff')}
+  @font-face{font-family:'DSEG14';font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Bold.woff2') format('woff2'),
+        url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Bold.woff') format('woff')}
+  @font-face{font-family:'DSEG7';font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2'),
+        url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff') format('woff')}
+
+  :root{--g:#2bff88;--g2:#7dffb0;--txt:#b9ffd6;--dim:#1f6b45;--pink:#ff4fa3;--pink2:#ff8cc6;
+        --red:#ff3b4f;--red2:#ff8a96;
+        --seg:'DSEG14','Share Tech Mono',ui-monospace,monospace;--clock:'DSEG7','Share Tech Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#123326,#06140e);color:var(--txt);
+       font-family:var(--seg);text-transform:uppercase;letter-spacing:1px;display:flex;flex-direction:column;align-items:center}
+  input,button{font-family:var(--seg);text-transform:uppercase;letter-spacing:1px}
+
+  .ic{width:1.25em;height:1.25em;flex:none;color:var(--g);vertical-align:-.28em}
+  .ic.big{width:2.2rem;height:2.2rem}
+
+  button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.82rem;border:2px solid var(--g);
+         background:#0d2a1d;color:var(--txt);border-radius:14px;padding:10px 12px;cursor:pointer}
+  button:active{transform:scale(.95)}
+  .go{background:#0f3a26;border-color:var(--g2);color:var(--g2);box-shadow:0 0 10px rgba(43,255,136,.5);font-weight:700}
+  .warn{border-color:var(--pink2);color:var(--pink2)}
+  .warn .ic{color:var(--pink)}
+  #tSound.off{opacity:.55;border-style:dashed}
+
+  .red{border-color:var(--red);color:var(--red2);background:#2a0a0f;box-shadow:0 0 10px rgba(255,59,79,.55);font-weight:700;text-shadow:0 0 8px rgba(255,59,79,.6)}
+  .red:hover{background:#3a0d14}
+  .red.idle{animation:redPulse 1.4s ease-in-out infinite}
+  .red.ready{opacity:.75;cursor:default}
+  @keyframes redPulse{0%,100%{box-shadow:0 0 8px rgba(255,59,79,.5)}50%{box-shadow:0 0 24px rgba(255,59,79,1)}}
+  .bigStart{width:100%;font-size:1.05rem;padding:16px 22px;border-radius:18px;margin:4px 0 10px}
+  .bigStart .ic{width:1.5em;height:1.5em}
+
+  .pinkBtn{border-color:var(--pink);color:var(--pink2);background:#2a0d1d;box-shadow:0 0 12px rgba(255,79,163,.6);font-weight:700}
+  .pinkBtn .ic{color:var(--pink)}
+
+  .homeBtn{width:100%;font-size:1.1rem;padding:12px 18px;border-radius:20px;margin:0 0 10px;gap:14px;
+           border-color:var(--pink);color:var(--pink2);background:#2a0d1d;box-shadow:0 0 14px rgba(255,79,163,.55);
+           font-weight:700;text-shadow:0 0 8px rgba(255,79,163,.6)}
+  .homeBtn .art{width:2.8em;height:2.8em;color:var(--pink)}
+  .homeBtn:hover{background:#3a1028}
+  .homeBtn.nudge{animation:homeNudge 1.2s ease-in-out infinite}
+  @keyframes homeNudge{0%,100%{box-shadow:0 0 10px rgba(255,79,163,.5);transform:scale(1)}50%{box-shadow:0 0 30px #ff4fa3;transform:scale(1.03)}}
+
+  .cel{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       background:radial-gradient(circle,rgba(60,14,40,.93),rgba(0,0,0,.96));cursor:pointer;overflow:hidden;text-align:center}
+  .cel[hidden]{display:none}
+  .celArt{width:min(42vw,190px);height:auto;color:var(--pink);filter:drop-shadow(0 0 18px #ff4fa3);animation:celBounce .7s ease-in-out infinite alternate}
+  @keyframes celBounce{to{transform:translateY(-14px) scale(1.05)}}
+  .celTitle{margin-top:16px;font-family:var(--seg);font-weight:700;font-size:clamp(1.8rem,9vw,4.6rem);line-height:1.2;
+            color:var(--pink2);text-shadow:0 0 24px var(--pink),0 0 48px var(--pink);animation:celPop .7s ease-out both}
+  @keyframes celPop{0%{transform:scale(2.2);opacity:0}60%{transform:scale(.95);opacity:1}100%{transform:scale(1)}}
+  .celSub{margin-top:12px;font-size:clamp(.85rem,4vw,1.3rem);color:var(--txt);display:flex;align-items:center;gap:10px;justify-content:center}
+  .celSub .ic{color:var(--pink);opacity:0;transition:opacity .3s}
+  .celSub.talking .ic{opacity:1;animation:talk .5s ease-in-out infinite alternate}
+  @keyframes talk{to{transform:scale(1.25)}}
+  .celSkip{position:absolute;bottom:24px;font-size:.7rem;opacity:.45}
+  .heart{position:absolute;bottom:-70px;color:var(--pink);pointer-events:none;animation:floatUp linear forwards}
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-120vh) rotate(var(--rot));opacity:0}}
+
+  .cd{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:radial-gradient(circle,rgba(6,20,14,.88),rgba(0,0,0,.94));cursor:pointer;overflow:hidden}
+  .cd[hidden]{display:none}
+  .cdNum{position:relative;font-family:var(--clock);font-weight:700;font-size:clamp(8rem,40vw,18rem);line-height:1;
+         color:var(--red2);text-shadow:0 0 30px var(--red),0 0 60px var(--red)}
+  .cdNum.go{font-family:var(--seg);font-size:clamp(5rem,26vw,12rem);color:var(--g2);text-shadow:0 0 30px var(--g),0 0 60px var(--g)}
+  .cdNum.pop{animation:cdPop .8s ease-out both}
+  @keyframes cdPop{0%{transform:scale(2.2);opacity:0}25%{transform:scale(1);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.7);opacity:0}}
+  .cdRing{position:absolute;top:50%;left:50%;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border-radius:50%;
+          border:4px solid var(--red);box-shadow:0 0 20px var(--red);opacity:0;pointer-events:none}
+  .cdRing.go{border-color:var(--g);box-shadow:0 0 20px var(--g)}
+  .cdRing.pop{animation:cdRing .8s ease-out both}
+  @keyframes cdRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+  .cdSub{margin-top:18px;font-size:clamp(.85rem,4vw,1.4rem);color:var(--txt);opacity:.85}
+  .cdSkip{position:absolute;bottom:24px;font-size:.7rem;opacity:.45}
+
+  body.counting .topbar{z-index:40}
+
+  .topbar{position:sticky;top:0;z-index:5;width:100%;display:grid;
+          grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"info btns clock";
+          align-items:center;gap:10px 18px;padding:12px 18px 18px;
+          background:rgba(4,18,12,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--dim);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .tInfo{grid-area:info;min-width:0}
+  .tLabel{font-size:clamp(.75rem,3vw,1.05rem);font-weight:700;color:var(--g2);display:flex;align-items:center;gap:8px}
+  .tAct{font-size:clamp(.65rem,2.6vw,.9rem);color:var(--txt);min-height:1.5em;margin-top:6px;display:flex;align-items:center;gap:8px}
+  .tBtns{grid-area:btns;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .clockWrap{grid-area:clock;justify-self:end;position:relative;font-family:var(--clock);font-weight:700;
+             font-size:clamp(2.2rem,10vw,4.2rem);line-height:1;letter-spacing:2px;text-align:right}
+  .ghost{position:absolute;right:0;top:0;color:var(--g);opacity:.09;pointer-events:none}
+  #tClock{position:relative;color:var(--g2);text-shadow:0 0 14px var(--g)}
+  #tClock .colon{transition:opacity .12s}
+  #tClock.blink .colon{opacity:.15}
+  #tClock.low{color:#ffb86b;text-shadow:0 0 14px #ff8a3d}
+  #tClock.done{color:var(--pink2);text-shadow:0 0 14px var(--pink);animation:pop .6s ease-in-out infinite alternate;display:inline-block}
+  .clockWrap.armed{animation:armed .8s ease-in-out infinite}
+  @keyframes armed{0%,100%{filter:drop-shadow(0 0 2px rgba(255,59,79,.4))}50%{filter:drop-shadow(0 0 16px #ff3b4f)}}
+  .clockWrap.launch{animation:launch .7s ease-out}
+  @keyframes launch{0%{transform:scale(1)}25%{transform:scale(1.25);filter:drop-shadow(0 0 24px #2bff88)}100%{transform:scale(1)}}
+  .clockWrap.bumpUp{animation:bumpUp .6s ease-out}
+  .clockWrap.bumpDown{animation:bumpDown .6s ease-out}
+  @keyframes bumpUp{0%{transform:scale(1)}30%{transform:scale(1.18);filter:drop-shadow(0 0 14px #ff4fa3)}100%{transform:scale(1)}}
+  @keyframes bumpDown{0%{transform:scale(1)}30%{transform:scale(.86);filter:drop-shadow(0 0 14px #ffb86b)}100%{transform:scale(1)}}
+  .toast{position:absolute;right:18px;bottom:-16px;z-index:6;font-family:var(--seg);font-weight:700;font-size:1rem;
+         color:var(--pink2);text-shadow:0 0 10px var(--pink);opacity:0;pointer-events:none;white-space:nowrap}
+  .toast.show{animation:toast 1.8s ease-out}
+  .toast.long{animation:toast 3.5s ease-out}
+  @keyframes toast{0%{opacity:0;transform:translateY(-8px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}70%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(12px)}}
+  .tBar{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(43,255,136,.12)}
+  #tFill{height:100%;width:0;background:var(--g);box-shadow:0 0 8px var(--g);transition:width .3s}
+  @media (max-width:720px){
+    .topbar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info clock" "btns btns"}
+    .tBtns{justify-content:center}
+  }
+
+  h1{margin:18px 0 6px;font-size:clamp(1.1rem,5vw,1.9rem);color:var(--g2);text-shadow:0 0 12px var(--g);display:flex;align-items:center;gap:10px}
+  .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start;padding:10px 14px 30px;width:100%;max-width:1200px}
+
+  .radarBox{flex:1 1 420px;max-width:660px;text-align:center}
+  #radar{width:100%;height:auto;touch-action:manipulation}
+  #radar text{font-family:var(--seg);text-transform:uppercase}
+  .room polygon{fill:rgba(43,255,136,.05);stroke:var(--g);stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer}
+  .room.on polygon{stroke:var(--pink2);stroke-width:2.5}
+  .room.dim polygon{stroke:var(--dim);cursor:default}
+  .room.dim .rIc,.room.dim text{opacity:.3}
+  .room.on.dim polygon{stroke:var(--pink2);stroke-width:2.5}
+  .room text{pointer-events:none;fill:var(--txt)}
+  .room .rIc{pointer-events:none;color:var(--g)}
+  .room.on .rIc{opacity:.3}
+  .fixture polygon{fill:rgba(0,0,0,.3);stroke:var(--dim);stroke-width:1;vector-effect:non-scaling-stroke}
+  .fixture text{fill:#4f9a74;pointer-events:none}
+  .where{font-size:clamp(.85rem,3.6vw,1.25rem);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .where b{color:var(--pink2)}
+  .where.away .ic,.where.home .ic{color:var(--pink)}
+
+  .finder{margin-top:12px;background:rgba(0,0,0,.35);border:2px solid var(--dim);border-radius:22px;padding:12px}
+  .finder h2{margin:0 0 4px;font-size:clamp(.85rem,3.5vw,1.05rem);color:var(--g2);display:flex;align-items:center;justify-content:center;gap:8px}
+  .finder .tip{opacity:.6;font-size:.7rem;margin-bottom:10px}
+  .roomChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (min-width:560px){.roomChips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .rcard{flex-direction:column;gap:6px;padding:14px 8px 12px;border-radius:22px;font-size:.72rem;line-height:1.4;background:#0b2318;min-height:160px}
+  .rcard .art{width:100%;max-width:96px;height:auto;aspect-ratio:1;color:var(--g);transition:transform .3s}
+  .rcard .addTag{font-size:.62rem;padding:3px 8px;border-radius:10px;border:1px solid var(--dim);color:var(--g2)}
+  .rcard.on{border-color:var(--pink);color:var(--pink2);background:#2a0d1d;box-shadow:0 0 16px var(--pink)}
+  .rcard.on .art{animation:wiggle 1.2s ease-in-out infinite}
+  .rcard.away{border-color:var(--pink);color:var(--pink2);background:#2a0d1d;box-shadow:0 0 10px rgba(255,79,163,.45)}
+  .rcard.away .art{color:var(--pink)}
+  .rcard.away .addTag{border-color:var(--pink);color:var(--pink2)}
+  .rcard.away.on{box-shadow:0 0 24px var(--pink)}
+  .rcard.tapped{animation:tapPop .45s ease-out}
+  @keyframes tapPop{40%{transform:scale(1.08)}}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+  .card{flex:1 1 320px;max-width:460px;background:rgba(0,0,0,.35);border:2px solid var(--dim);border-radius:28px;padding:20px;text-align:center}
+  .label{font-size:clamp(.8rem,3.4vw,1.05rem);display:flex;align-items:center;justify-content:center;gap:8px}
+  .track{position:relative;height:56px;margin:12px 6px 18px;border-radius:30px;background:rgba(43,255,136,.08);border:2px dashed var(--g)}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:30px;background:rgba(43,255,136,.22);transition:width .3s}
+  .walker,.home{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex}
+  .walker{transition:left .3s}
+  .home{right:4px;transform:translate(0,-50%)}
+  .msg{font-size:clamp(.75rem,3.2vw,1rem);min-height:1.6em;line-height:1.5;margin-bottom:8px}
+  .msg.done{animation:pop .6s ease-in-out infinite alternate;color:var(--pink2)}
+  .msg.isHome{color:var(--pink2)}
+  @keyframes pop{to{transform:scale(1.06)}}
+  hr{border:none;border-top:1px solid var(--dim);margin:18px 0}
+  .chips,.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+  .chips button{font-size:.68rem}
+  small{opacity:.6;font-size:.65rem}
+
+  .modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal[hidden]{display:none}
+  .sheet{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#0b2318;border:2px solid var(--g);border-radius:24px;padding:20px}
+  .sheet h2{margin:0 0 12px;color:var(--g2);text-align:center;font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:8px}
+  .sheet label{display:block;margin:10px 0;font-size:.72rem}
+  .sheet input{display:block;width:100%;margin-top:6px;font-size:.9rem;padding:10px;border-radius:12px;border:2px solid var(--g);background:#06140e;color:var(--txt)}
+  .timeIn{display:flex;gap:12px}
+  .timeIn label{flex:1}
+  .timeIn input{font-family:var(--clock);font-weight:700;font-size:1.8rem;text-align:center;color:var(--g2)}
+  .icPick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .icPick button{padding:8px}
+  .icPick button.on{border-color:var(--pink);box-shadow:0 0 10px var(--pink)}
+  .sheet .chk{display:flex;align-items:center;gap:10px}
+  .sheet .chk input{width:auto;display:inline;margin:0 6px 0 4px;transform:scale(1.5);accent-color:var(--g)}
+  .pinkSheet{border-color:var(--pink);background:#1f0a16;box-shadow:0 0 30px rgba(255,79,163,.4);text-align:center;max-width:520px}
+  .pinkSheet h2{color:var(--pink2);margin-bottom:4px}
+  .pinkSheet .awayArt{width:80px;height:80px;color:var(--pink);animation:wiggle 1.6s ease-in-out infinite}
+  .pinkSheet .awayAsk{color:var(--pink2);font-size:.8rem;line-height:1.5;margin:10px 0 8px}
+  .pinkSheet input{border-color:var(--pink)}
+  .pinkSheet .timeIn input{color:var(--pink2)}
+  .destGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dest{flex-direction:column;gap:4px;padding:10px 4px;border-radius:16px;font-size:.6rem;line-height:1.35;
+        border-color:var(--pink2);color:var(--pink2);background:#2a0d1d;min-height:92px}
+  .dest .ic{width:2em;height:2em;color:var(--pink)}
+  .dest small{font-size:.55rem;opacity:.75}
+  .dest.on{background:#4a1430;border-color:var(--pink);box-shadow:0 0 14px var(--pink);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- ================= ICONS + KID-FRIENDLY PICTURES ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="art-bath" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="14" r="5" fill="currentColor" fill-opacity=".15"/>
+      <circle cx="35" cy="8" r="3.5" fill="currentColor" fill-opacity=".15"/>
+      <circle cx="31" cy="20" r="2.5" fill="currentColor" fill-opacity=".15"/>
+      <path d="M9 32V15a5 5 0 0 1 10 0v2"/>
+      <path d="M4 32h56"/>
+      <path d="M7 32h50v6a12 12 0 0 1-12 12H19A12 12 0 0 1 7 38z" fill="currentColor" fill-opacity=".2"/>
+      <path d="M15 50l-3 6M49 50l3 6"/>
+      <path d="M38 32c0-5 4-7 9-6 3 1 5 3 6 6" fill="currentColor" fill-opacity=".3"/>
+      <circle cx="47" cy="21" r="4.5" fill="currentColor" fill-opacity=".3"/>
+      <path d="M51 21l4 1-4 1.5"/>
+      <circle cx="48" cy="20" r=".8" fill="currentColor"/>
+    </symbol>
+    <symbol id="art-bed" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 8a7 7 0 1 0 7 10 6 6 0 0 1-7-10z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M30 10h6l-6 6h6M22 20h4l-4 4h4"/>
+      <rect x="6" y="24" width="7" height="26" rx="2" fill="currentColor" fill-opacity=".25"/>
+      <rect x="6" y="38" width="52" height="8" rx="2" fill="currentColor" fill-opacity=".15"/>
+      <rect x="15" y="31" width="12" height="7" rx="3.5" fill="currentColor" fill-opacity=".3"/>
+      <path d="M28 38c5-7 24-7 30 0" fill="currentColor" fill-opacity=".3"/>
+      <path d="M10 46v7M54 46v7"/>
+    </symbol>
+    <symbol id="art-kitchen" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 20c-3-3 3-5 0-9M32 18c-3-3 3-5 0-9M42 20c-3-3 3-5 0-9"/>
+      <path d="M28 30v-3h8v3"/>
+      <path d="M11 30h42"/>
+      <path d="M14 30h36v14a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="currentColor" fill-opacity=".2"/>
+      <path d="M14 35H8M50 35h6"/>
+      <circle cx="26" cy="38" r="1.3" fill="currentColor"/>
+      <circle cx="38" cy="38" r="1.3" fill="currentColor"/>
+      <path d="M27 43c3 3 7 3 10 0"/>
+      <path d="M6 56h52"/>
+    </symbol>
+    <symbol id="art-away" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 13c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z" fill="currentColor" fill-opacity=".4"/>
+      <path d="M42 26l9-8 9 8v14H42z" fill="currentColor" fill-opacity=".2"/>
+      <path d="M49 40v-6h4v6"/>
+      <path d="M6 44v-6l5-9a3 3 0 0 1 3-2h18a3 3 0 0 1 3 2l5 9v6z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M10 37h30M22 28v9"/>
+      <circle cx="14" cy="46" r="4" fill="currentColor" fill-opacity=".35"/>
+      <circle cx="33" cy="46" r="4" fill="currentColor" fill-opacity=".35"/>
+      <path d="M2 31h3M1 37h3"/>
+      <path d="M2 54h60" stroke-opacity=".6"/>
+      <path d="M8 59h6M22 59h6M36 59h6M50 59h6"/>
+    </symbol>
+    <symbol id="art-home" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 15V8h6v12"/>
+      <path d="M5 31L32 8l27 23"/>
+      <path d="M12 26v30h40V26" fill="currentColor" fill-opacity=".15"/>
+      <path d="M32 38c-2-3.5-9-3.5-9 1.5 0 4.5 9 10.5 9 10.5s9-6 9-10.5c0-5-7-5-9-1.5z" fill="currentColor" fill-opacity=".5"/>
+      <path d="M4 56h56"/>
+    </symbol>
+
+    <symbol id="ic-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h11l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+    <symbol id="ic-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="ic-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+    <symbol id="ic-gym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></symbol>
+    <symbol id="ic-doctor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="ic-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></symbol>
+    <symbol id="ic-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+
+    <symbol id="ic-heart" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+    <symbol id="ic-mom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 10c-3 0-5 2-5.5 5L5 21h14l-1.5-6c-.5-3-2.5-5-5.5-5z"/></symbol>
+    <symbol id="ic-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3M18.5 6.5L20 5"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+    <symbol id="ic-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="ic-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.5-7.5L4 10"/></symbol>
+    <symbol id="ic-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="ic-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="ic-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 11l6 6 6-6M4 21h16"/></symbol>
+    <symbol id="ic-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V7M6 13l6-6 6 6M4 3h16"/></symbol>
+    <symbol id="ic-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M13 7l-2 6 3 3v5M11 13l-3 8M12 9l4 3M12 9l-4 2"/></symbol>
+    <symbol id="ic-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="8" cy="9" rx="2.5" ry="4"/><path d="M6.5 16h3" stroke-linecap="round"/><ellipse cx="16" cy="13" rx="2.5" ry="4"/><path d="M14.5 20h3" stroke-linecap="round"/></symbol>
+    <symbol id="ic-hanger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 1 1 2 2v2l9 7H3l9-7"/></symbol>
+    <symbol id="ic-sofa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 17v2M19 17v2"/></symbol>
+    <symbol id="ic-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
+    <symbol id="ic-dining" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18"/><path d="M17 21V3c-2 1-3 4-3 7h3"/></symbol>
+    <symbol id="ic-toilet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="6" height="7"/><path d="M4 10h15c0 4-3 6-7 6l1 5H8l1-5c-3-1-5-3-5-6z"/></symbol>
+    <symbol id="ic-tub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/></symbol>
+    <symbol id="ic-shower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V7a4 4 0 0 1 7-2.6"/><path d="M10 6h7l-1 3h-5z"/><path d="M12 12v1M14.5 12v2M17 12v1M13 16v1M16 16v1"/></symbol>
+    <symbol id="ic-pan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="14" r="6"/><path d="M16 14h6M8 3c1 1-1 2 0 3M12 3c1 1-1 2 0 3"/></symbol>
+    <symbol id="ic-jar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8v3H8z"/><path d="M7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M7 11h10"/></symbol>
+    <symbol id="ic-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V3h12v18M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="ic-washer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M4 6h16M7 4h1"/></symbol>
+    <symbol id="ic-porch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-7 10 7M5 9v12M19 9v12M3 21h18M9 21v-6h6v6"/></symbol>
+    <symbol id="ic-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3z"/><path d="M5 13h14"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9h7z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= TOP BAR (clock in the TOP-RIGHT corner) ================= -->
+<header class="topbar">
+  <div class="tInfo">
+    <div class="tLabel"><svg class="ic"><use href="#ic-timer"/></svg><span id="tLabel">Mommy will be back in</span></div>
+    <div class="tAct" id="tAct"></div>
+  </div>
+  <div class="tBtns">
+    <button class="red idle" id="tStart"></button>
+    <button id="tEdit"><svg class="ic"><use href="#ic-edit"/></svg>Edit</button>
+    <button id="tSound" aria-label="Sound on or off"></button>
+  </div>
+  <div class="clockWrap" id="clockWrap"><span class="ghost" id="tGhost">88:88</span><span id="tClock">15:00</span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="tBar"><div id="tFill"></div></div>
+</header>
+
+<h1><svg class="ic"><use href="#ic-radar"/></svg>Where is Mommy</h1>
+
+<div class="wrap">
+  <!-- ================= RADAR ================= -->
+  <div class="radarBox">
+    <svg id="radar" viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="bg"><stop offset="0" stop-color="#0f3a26"/><stop offset="1" stop-color="#03100a"/></radialGradient>
+        <clipPath id="scope"><circle cx="200" cy="200" r="190"/></clipPath>
+        <clipPath id="roomClip" clipPathUnits="userSpaceOnUse"><polygon id="roomClipPoly" points="0,0 0,0 0,0"/></clipPath>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="wallGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#bg)" stroke="#2bff88" stroke-width="3"/>
+
+      <g clip-path="url(#scope)"><g id="plan"></g></g>
+
+      <g stroke="#2bff88" stroke-opacity=".16" fill="none" pointer-events="none">
+        <circle cx="200" cy="200" r="50"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="150"/>
+        <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/>
+      </g>
+      <g id="ticks" stroke="#2bff88" pointer-events="none"></g>
+
+      <g clip-path="url(#scope)" pointer-events="none">
+        <g id="sweepRot">
+          <animateTransform attributeName="transform" type="rotate"
+                            from="0 200 200" to="360 200 200" dur="4s" repeatCount="indefinite"/>
+          <g id="sweep"></g>
+        </g>
+      </g>
+
+      <g id="waveClip" clip-path="url(#roomClip)" pointer-events="none">
+        <g id="waves" transform="translate(200 200)">
+          <circle class="wave" r="13" fill="#ff4fa3" stroke="#ff8cc6" stroke-width="1.5" opacity="0"/>
+          <circle class="wave" r="13" fill="#ff4fa3" stroke="#ff8cc6" stroke-width="1.5" opacity="0"/>
+          <circle class="wave" r="13" fill="#ff4fa3" stroke="#ff8cc6" stroke-width="1.5" opacity="0"/>
+        </g>
+      </g>
+
+      <g clip-path="url(#scope)" pointer-events="none">
+        <g id="walls" filter="url(#wallGlow)"></g>
+        <g id="splashes"></g>
+      </g>
+
+      <g id="ghosts" pointer-events="none">
+        <circle fill="#ff4fa3" opacity="0"/><circle fill="#ff4fa3" opacity="0"/><circle fill="#ff4fa3" opacity="0"/>
+        <circle fill="#ff4fa3" opacity="0"/><circle fill="#ff4fa3" opacity="0"/>
+      </g>
+
+      <g id="blip" transform="translate(200 200)" pointer-events="none">
+        <circle id="blipFlash" r="15" fill="#ff4fa3" opacity=".3"/>
+        <circle id="blipCore" r="13" fill="#ff4fa3" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
+        <circle r="8.5" fill="#06140e"/>
+        <use id="blipIcon" href="#ic-mom" x="-6.5" y="-6.5" width="13" height="13" style="color:#2bff88"/>
+      </g>
+      <circle cx="200" cy="200" r="4" fill="#7dffb0" pointer-events="none"/>
+    </svg>
+
+    <div class="where" id="where"></div>
+
+    <div class="finder">
+      <h2><svg class="ic"><use href="#ic-pin"/></svg>Room Finder</h2>
+      <div class="tip">Tap where Mommy is - it adds time to the clock</div>
+      <div class="roomChips" id="roomChips"></div>
+    </div>
+  </div>
+
+  <!-- ================= MOMMY IS ON HER WAY ================= -->
+  <div class="card">
+    <div class="label">Mommy is on her way</div>
+    <div class="track">
+      <div class="fill" id="fill"></div>
+      <span class="walker" id="walker"><svg class="ic big"><use href="#ic-mom"/></svg></span>
+      <span class="home"><svg class="ic big"><use href="#ic-home"/></svg></span>
+    </div>
+    <div class="msg" id="msg"></div>
+
+    <button class="red idle bigStart" id="bigStart"></button>
+
+    <button class="homeBtn" id="homeBtn">
+      <svg class="art" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-home"/></svg>
+      <span>Mommy's home!</span>
+    </button>
+
+    <div class="row">
+      <button id="plusBtn"><svg class="ic"><use href="#ic-plus"/></svg>1 min</button>
+      <button id="minusBtn"><svg class="ic"><use href="#ic-minus"/></svg>1 min</button>
+      <button id="resetBtn"><svg class="ic"><use href="#ic-reset"/></svg>Reset</button>
+    </div>
+    <hr>
+    <small>Quick activities - sets room and timer</small>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<!-- ================= "MOMMY'S HOME!" CELEBRATION ================= -->
+<div class="cel" id="cel" hidden role="status" aria-live="assertive">
+  <div id="hearts"></div>
+  <svg class="celArt" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-home"/></svg>
+  <div class="celTitle" id="celTitle">Mommy's home!</div>
+  <div class="celSub" id="celSub"><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span>Time for hugs</span></div>
+  <div class="celSkip">Tap to close</div>
+</div>
+
+<!-- ================= 3-2-1-GO COUNTDOWN ================= -->
+<div class="cd" id="cd" hidden role="status" aria-live="assertive">
+  <div class="cdRing" id="cdRing"></div>
+  <div class="cdNum" id="cdNum">3</div>
+  <div class="cdSub" id="cdSub">Get ready</div>
+  <div class="cdSkip">Tap to skip</div>
+</div>
+
+<!-- ================= PINK "WHERE IS MOMMY GOING?" DIALOG ================= -->
+<div class="modal" id="awayModal" hidden>
+  <div class="sheet pinkSheet" role="dialog" aria-label="Where is Mommy going">
+    <svg class="awayArt" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-away"/></svg>
+    <h2>Mommy left the house</h2>
+    <p class="awayAsk">Where is Mommy going?</p>
+    <div class="destGrid" id="destGrid"></div>
+    <p class="awayAsk">How long until Mommy is home?</p>
+    <div class="timeIn">
+      <label>Hours <input id="aH" type="number" min="0" max="23" inputmode="numeric"></label>
+      <label>Minutes <input id="aM" type="number" min="0" max="59" inputmode="numeric"></label>
+    </div>
+    <div class="row">
+      <button class="pinkBtn" id="aStart"><svg class="ic"><use href="#ic-play"/></svg>Start away timer</button>
+      <button id="aCancel"><svg class="ic"><use href="#ic-close"/></svg>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDIT POPUP ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-label="Edit timer">
+    <h2><svg class="ic"><use href="#ic-edit"/></svg>Edit Timer</h2>
+    <label>Title <input id="eLabel" placeholder="Mommy will be back in"></label>
+    <label>What is Mommy doing <input id="eAct" placeholder="Folding laundry"></label>
+    <label>Picture <div class="icPick" id="icPick"></div></label>
+    <div class="timeIn">
+      <label>Hours <input id="eH" type="number" min="0" max="23" inputmode="numeric"></label>
+      <label>Minutes <input id="eM" type="number" min="0" max="59" inputmode="numeric"></label>
+    </div>
+    <div class="chips" id="presets"></div>
+    <label class="chk"><input type="checkbox" id="eStart" checked> Start counting right away</label>
+    <div class="row">
+      <button class="go" id="eSave"><svg class="ic"><use href="#ic-save"/></svg>Save</button>
+      <button id="eCancel"><svg class="ic"><use href="#ic-close"/></svg>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const KEY = 'mommyRadarDemo.v5';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const icon = (n, c = '') => `<svg class="ic ${c}" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
+const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`;
+
+/* ---------- "MOMMY'S HOME!" settings ---------- */
+const HOME = {room:'foyer', resetMin:15, celebrateMs:3500, hearts:14};
+const HOME_ROOM = HOME.room;
+
+/* ---------- VOICE (tablet's built-in speech) ---------- */
+const VOICE = {
+  enabled: true,
+  phrases: ["Mommy's home!", "Time for hugs!"],
+  delayMs: 900,
+  rate: .95,
+  pitch: 1.2,
+  volume: 1,
+  lang: 'en',
+  prefer: ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira', 'Karen', 'Moira', 'Tessa', 'Female']
+};
+
+/* ---------- TIMER ALERTS: what the tablet says near the end ---------- */
+const ALERTS = {
+  enabled: true,
+  warnAtSec: 60,                                         // speak when this many seconds are left
+  warnHome: ["Mommy's almost done!", "One more minute!"],
+  warnAway: ["Mommy's almost home!", "One more minute!"],
+  doneHome: ["Mommy's all done!"],
+  doneAway: ["Mommy will be home any second!"],
+  doneDelayMs: 1100                                      // wait for the chime before talking
+};
+
+/* ---------- Saved state ---------- */
+const HOME_LABEL = 'Mommy will be back in';
+const AWAY_LABEL = 'Mommy will be home in';
+const DEF = {label:HOME_LABEL, act:'', actIcon:'mom', total:HOME.resetMin*60000, remaining:HOME.resetMin*60000,
+             endAt:null, running:false, finished:false, room:'kitchen', sound:true,
+             awayDest:'store', awayTimes:{}, home:false};
+let T;
+try { T = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){ T = {...DEF}; }
+if (!T.awayTimes || typeof T.awayTimes !== 'object') T.awayTimes = {};
+const save = () => localStorage.setItem(KEY, JSON.stringify(T));
+
+/* ---------- ROOM FINDER ---------- */
+const FINDER = [
+  {room:'masterbath', name:'Bathroom',       art:'bath',    add:25, act:'In the bathroom',       icon:'tub'},
+  {room:'master',     name:'Master',         art:'bed',     add:30, act:'In the master bedroom', icon:'bed'},
+  {room:'kitchen',    name:'Kitchen',        art:'kitchen', add:15, act:'In the kitchen',        icon:'pan'},
+  {room:'away',       name:'Left the house', art:'away'}
+];
+const PICKABLE = new Set(FINDER.map(f => f.room).filter(r => r !== 'away'));
+const FINDER_ALWAYS_ADD = false;
+
+/* ---------- PLACES MOMMY CAN GO ---------- */
+const PLACES = [
+  {id:'store',   name:'Grocery store',  icon:'cart',    min:45,  went:'went to the <b>grocery store</b>'},
+  {id:'work',    name:'Work',           icon:'work',    min:480, went:'is at <b>work</b>'},
+  {id:'school',  name:'School pickup',  icon:'school',  min:30,  went:'went to <b>school pickup</b>'},
+  {id:'gym',     name:'Gym',            icon:'gym',     min:75,  went:'went to the <b>gym</b>'},
+  {id:'doctor',  name:'Doctor',         icon:'doctor',  min:90,  went:'went to the <b>doctor</b>'},
+  {id:'friend',  name:"Friend's house", icon:'friends', min:120, went:"is at a <b>friend's house</b>"},
+  {id:'errands', name:'Errands',        icon:'bag',     min:60,  went:'is running <b>errands</b>'},
+  {id:'dinner',  name:'Out to eat',     icon:'dining',  min:120, went:'went <b>out to eat</b>'},
+  {id:'other',   name:'Somewhere else', icon:'pin',     min:30,  went:'is <b>out</b>'}
+];
+const placeById = id => PLACES.find(p => p.id === id) || PLACES[0];
+const placeMin = p => T.awayTimes[p.id] || p.min;
+
+/* ---------- FLOOR PLAN ---------- */
+const PLAN = {cx:432.5, cy:902.5, s:0.195};
+const PLAN_TRANSFORM = `translate(200 200) scale(${PLAN.s}) translate(${-PLAN.cx} ${-PLAN.cy})`;
+const toView = (x, y) => [200 + (x - PLAN.cx) * PLAN.s, 200 + (y - PLAN.cy) * PLAN.s];
+
+const rooms = [
+  {id:'gameroom',   name:'Gameroom',       icon:'game',   pts:'485,22 820,22 820,450 660,450 660,505 485,505'},
+  {id:'down',       name:'Stairs Down',    icon:'down',   pts:'310,440 480,440 480,500 310,500'},
+  {id:'backhall',   name:'Back Hall',      icon:'walk',   pts:'310,505 565,505 565,682 310,682'},
+  {id:'wic',        name:'Walk-in Closet', short:'Closet', icon:'hanger', pts:'565,510 820,510 820,682 565,682'},
+  {id:'living',     name:'Living Room',    short:'Living', icon:'sofa',   pts:'40,682 452,682 452,995 40,995'},
+  {id:'up',         name:'Upstairs',       icon:'up',     pts:'456,745 540,745 540,985 456,985'},
+  {id:'master',     name:'Master Bedroom', short:'Master', icon:'bed',    pts:'545,685 820,685 820,990 545,990'},
+  {id:'dining',     name:'Dining Room',    short:'Dining', icon:'dining', pts:'40,995 410,995 410,1215 40,1215'},
+  {id:'bath',       name:'Hall Bath',      short:'Bath',   icon:'toilet', pts:'412,995 592,995 592,1092 476,1092 476,1168 412,1168', lx:503, ly:1035, es:46},
+  {id:'masterbath', name:'Bathroom',       short:'Bath',   icon:'tub',    pts:'597,995 820,995 820,1250 597,1250'},
+  {id:'hallway',    name:'Hallway',        icon:'steps',  pts:'412,1170 540,1170 540,1250 412,1250'},
+  {id:'kitchen',    name:'Kitchen',        icon:'pan',    pts:'45,1215 298,1215 298,1525 268,1525 232,1565 128,1565 92,1525 88,1460 45,1460'},
+  {id:'pantry',     name:'Pantry',         icon:'jar',    pts:'45,1460 88,1460 88,1520 45,1520'},
+  {id:'foyer',      name:'Foyer',          icon:'door',   pts:'300,1215 410,1215 410,1390 300,1390'},
+  {id:'utility',    name:'Laundry',        icon:'washer', pts:'465,1252 820,1252 820,1390 410,1390 410,1332 465,1332'},
+  {id:'porch',      name:'Covered Porch',  short:'Porch', icon:'porch',  pts:'300,1390 405,1390 405,1525 300,1525'},
+  {id:'garage',     name:'Garage',         icon:'car',    pts:'405,1395 825,1395 825,1785 405,1785'}
+];
+const fixtures = [
+  {label:'Clo', pts:'660,452 820,452 820,505 660,505'},
+  {label:'Clo', pts:'542,1170 595,1170 595,1250 542,1250'},
+  {label:'Clo', pts:'410,1252 465,1252 465,1330 410,1330'},
+  {label:'A/C', pts:'478,1100 540,1100 540,1166 478,1166'},
+  {label:'F/P', pts:'205,632 300,632 300,682 205,682'}
+];
+const AWAY = {x:190, y:1690};
+const AWAY_WAVE = 42;
+
+const parsePts = pts => pts.trim().split(/\s+/).map(s => s.split(',').map(Number));
+function bbox(pts){
+  const p = parsePts(pts);
+  const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  return {w:x1 - x0, h:y1 - y0, cx:(x0 + x1) / 2, cy:(y0 + y1) / 2};
+}
+
+(function drawPlan(){
+  const plan = $('plan');
+  plan.setAttribute('transform', PLAN_TRANSFORM);
+  $('roomClipPoly').setAttribute('transform', PLAN_TRANSFORM);
+  let h = '';
+  fixtures.forEach(f => {
+    const b = bbox(f.pts);
+    h += `<g class="fixture"><polygon points="${f.pts}"/>
+      <text x="${b.cx}" y="${b.cy}" font-size="16" text-anchor="middle" dominant-baseline="central">${f.label}</text></g>`;
+  });
+  rooms.forEach(r => {
+    const b = bbox(r.pts);
+    r.cx = r.lx ?? b.cx; r.cy = r.ly ?? b.cy;
+    const sx = r.bx ?? r.cx, sy = r.by ?? r.cy;
+    r.waveR = Math.max(...parsePts(r.pts).map(([x, y]) => Math.hypot(x - sx, y - sy))) * PLAN.s + 2;
+    const label = (r.short || r.name).toUpperCase();
+    const showName = b.w >= 100 && b.h >= 110;
+    const es = r.es || Math.min(70, b.w * .5, b.h * .42);
+    const ns = Math.min(24, (b.w * .86) / (label.length * .95));
+    const iy = showName ? r.cy - es * .35 : r.cy;
+    h += `<g class="room${PICKABLE.has(r.id) ? '' : ' dim'}" data-id="${r.id}"><polygon points="${r.pts}"/>
+      <use class="rIc" href="#ic-${r.icon}" x="${r.cx - es/2}" y="${iy - es/2}" width="${es}" height="${es}"/>
+      ${showName ? `<text x="${r.cx}" y="${iy + es/2 + ns}" font-size="${ns}" text-anchor="middle" dominant-baseline="central">${label}</text>` : ''}</g>`;
+  });
+  plan.innerHTML = h;
+  rooms.forEach(r => {
+    r.poly = plan.querySelector(`.room[data-id="${r.id}"] polygon`);
+    const [vx, vy] = toView(r.cx, r.cy);
+    r.ang = Math.atan2(vy - 200, vx - 200) * 180 / Math.PI;
+  });
+
+  $('radar').addEventListener('click', e => {
+    const g = e.target.closest && e.target.closest('.room');
+    if (g && PICKABLE.has(g.dataset.id)) moveMommy(g.dataset.id);
+  });
+
+  FINDER.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'rcard' + (f.room === 'away' ? ' away' : '');
+    b.dataset.id = f.room;
+    b.innerHTML = `<svg class="art" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-${f.art}"/></svg>
+      <span>${esc(f.name)}</span>
+      <span class="addTag">${f.add ? '+' + f.add + ' min' : 'Pick a place'}</span>`;
+    b.onclick = () => {
+      b.classList.remove('tapped'); void b.offsetWidth; b.classList.add('tapped');
+      if (f.room === 'away') openAway(); else roomTime(f);
+    };
+    $('roomChips').appendChild(b);
+  });
+})();
+
+const SWEEP_SECONDS = 4;
+(function buildScope(){
+  let t = '';
+  for (let a = 0; a < 360; a += 5){
+    const long = a % 30 === 0, r1 = long ? 176 : 183, rad = a * Math.PI / 180;
+    t += `<line x1="${(200 + r1 * Math.cos(rad)).toFixed(2)}" y1="${(200 + r1 * Math.sin(rad)).toFixed(2)}"
+                x2="${(200 + 189 * Math.cos(rad)).toFixed(2)}" y2="${(200 + 189 * Math.sin(rad)).toFixed(2)}"
+                stroke-opacity="${long ? .7 : .3}" stroke-width="${long ? 2 : 1}"/>`;
+  }
+  $('ticks').innerHTML = t;
+
+  const N = 40, step = 2.4, R = 190;
+  const pt = a => { const r = a * Math.PI / 180; return `${(200 + R * Math.cos(r)).toFixed(2)} ${(200 + R * Math.sin(r)).toFixed(2)}`; };
+  let s = '';
+  for (let i = N - 1; i >= 0; i--){
+    const a1 = -90 - i * step, a2 = -90 - (i + 1) * step;
+    const op = (.45 * Math.pow(1 - i / N, 1.8)).toFixed(3);
+    s += `<path d="M200 200 L${pt(a1)} A${R} ${R} 0 0 0 ${pt(a2)} Z" fill="#2bff88" fill-opacity="${op}"/>`;
+  }
+  s += `<line x1="200" y1="200" x2="200" y2="10" stroke="#b9ffd6" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)"/>`;
+  $('sweep').innerHTML = s;
+})();
+
+function sweepAngle(fallbackT){
+  const svg = $('radar');
+  const st = typeof svg.getCurrentTime === 'function' ? svg.getCurrentTime() : fallbackT;
+  return ((st / SWEEP_SECONDS) * 360) % 360;
+}
+
+function showRadar(){
+  const r = $('radar').getBoundingClientRect();
+  if (r.top < 80 || r.bottom > window.innerHeight) $('radar').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ---------- SOUND ---------- */
+const SOUND = {volume:.35, everyWall:true, gap:.11, high:620, low:300};
+let audio, lastBloop = 0;
+function ensureAudio(){
+  if (!audio){ try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (audio && audio.state === 'suspended') audio.resume();
+  primeSpeech();
+}
+document.addEventListener('pointerdown', ensureAudio);
+
+function bloop(strength, closeness){
+  if (!audio || !T.sound || audio.state !== 'running') return;
+  const now = audio.currentTime;
+  if (now - lastBloop < SOUND.gap) return;
+  lastBloop = now;
+  const pitch = SOUND.low + (SOUND.high - SOUND.low) * closeness;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(pitch * 1.7, now);
+  o.frequency.exponentialRampToValueAtTime(pitch, now + .09);
+  g.gain.setValueAtTime(.0001, now);
+  g.gain.exponentialRampToValueAtTime(Math.max(.002, SOUND.volume * strength), now + .012);
+  g.gain.exponentialRampToValueAtTime(.0001, now + .28);
+  o.connect(g); g.connect(audio.destination);
+  o.start(now); o.stop(now + .3);
+}
+
+function beep(freq, len){
+  if (!audio || !T.sound) return;
+  if (audio.state === 'suspended') audio.resume();
+  const now = audio.currentTime;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(.0001, now);
+  g.gain.exponentialRampToValueAtTime(.35, now + .015);
+  g.gain.setValueAtTime(.35, now + len * .6);
+  g.gain.exponentialRampToValueAtTime(.0001, now + len);
+  o.connect(g); g.connect(audio.destination);
+  o.start(now); o.stop(now + len + .02);
+}
+
+function homeJingle(){
+  if (!audio || !T.sound) return;
+  if (audio.state === 'suspended') audio.resume();
+  [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .13;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.28, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + (i === 6 ? .7 : .3));
+    o.connect(g); g.connect(audio.destination);
+    o.start(t); o.stop(t + (i === 6 ? .75 : .35));
+  });
+}
+
+/* ---------- SPEECH ---------- */
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let speechPrimed = false, chosenVoice = null, speakTimer = null;
+
+function pickVoice(){
+  if (!canSpeak) return null;
+  const voices = speechSynthesis.getVoices();
+  if (!voices.length) return null;
+  const english = voices.filter(v => (v.lang || '').toLowerCase().startsWith(VOICE.lang));
+  const pool = english.length ? english : voices;
+  for (const name of VOICE.prefer){
+    const v = pool.find(x => x.name.toLowerCase().includes(name.toLowerCase()));
+    if (v) return v;
+  }
+  return pool.find(v => v.default) || pool[0];
+}
+if (canSpeak){
+  chosenVoice = pickVoice();
+  speechSynthesis.onvoiceschanged = () => { chosenVoice = pickVoice(); };
+}
+
+function primeSpeech(){
+  if (!canSpeak || speechPrimed) return;
+  speechPrimed = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch(e){}
+}
+
+function stopSpeech(){
+  clearTimeout(speakTimer);
+  if (canSpeak) speechSynthesis.cancel();
+  $('celSub').classList.remove('talking');
+}
+
+/* Say a list of sentences (never talks over itself, follows the Sound button) */
+function say(phrases, delay = 0, hooks = {}){
+  if (!VOICE.enabled || !canSpeak || !T.sound || !phrases || !phrases.length) return;
+  stopSpeech();
+  speakTimer = setTimeout(() => {
+    if (!T.sound) return;
+    if (!chosenVoice) chosenVoice = pickVoice();
+    phrases.forEach((text, i) => {
+      const u = new SpeechSynthesisUtterance(text);
+      if (chosenVoice){ u.voice = chosenVoice; u.lang = chosenVoice.lang; } else u.lang = 'en-US';
+      u.rate = VOICE.rate; u.pitch = VOICE.pitch; u.volume = VOICE.volume;
+      if (i === 0 && hooks.start) u.onstart = hooks.start;
+      if (i === phrases.length - 1 && hooks.end){ u.onend = hooks.end; u.onerror = hooks.end; }
+      speechSynthesis.speak(u);
+    });
+  }, delay);
+}
+
+function speakHome(){
+  say(VOICE.phrases, VOICE.delayMs, {
+    start: () => $('celSub').classList.add('talking'),
+    end:   () => $('celSub').classList.remove('talking')
+  });
+}
+
+function renderSoundBtn(){
+  $('tSound').innerHTML = T.sound ? `${icon('sound')}Sound` : `${icon('mute')}Muted`;
+  $('tSound').classList.toggle('off', !T.sound);
+}
+$('tSound').onclick = () => {
+  ensureAudio(); T.sound = !T.sound; save(); renderSoundBtn();
+  if (!T.sound) stopSpeech();
+  else setTimeout(() => bloop(1, .7), 60);
+};
+
+/* ---------- WALL FLASH SETUP ---------- */
+const WALL = {flashTime:.7, maxWidth:5, splashSize:12, minBright:.4};
+let walls = [];
+
+function nearestOnSegment(px, py, ax, ay, bx, by){
+  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+  let u = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0;
+  u = Math.max(0, Math.min(1, u));
+  return [ax + u * dx, ay + u * dy];
+}
+
+function buildWalls(r, sx, sy){
+  $('walls').innerHTML = ''; $('splashes').innerHTML = ''; walls = [];
+  if (!r) return;
+  const p = parsePts(r.pts).map(([x, y]) => toView(x, y));
+  p.forEach((a, i) => {
+    const b = p[(i + 1) % p.length];
+    const [nx, ny] = nearestOnSegment(sx, sy, a[0], a[1], b[0], b[1]);
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', a[0].toFixed(2)); line.setAttribute('y1', a[1].toFixed(2));
+    line.setAttribute('x2', b[0].toFixed(2)); line.setAttribute('y2', b[1].toFixed(2));
+    line.setAttribute('stroke', '#ff8cc6'); line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('stroke-opacity', '0');
+    $('walls').appendChild(line);
+    const sp = document.createElementNS(NS, 'circle');
+    sp.setAttribute('cx', nx.toFixed(2)); sp.setAttribute('cy', ny.toFixed(2));
+    sp.setAttribute('r', '0'); sp.setAttribute('fill', 'none');
+    sp.setAttribute('stroke', '#ffd1e8'); sp.setAttribute('stroke-width', '2'); sp.setAttribute('opacity', '0');
+    $('splashes').appendChild(sp);
+    walls.push({line, sp, d:Math.hypot(nx - sx, ny - sy), hitT:-99, hitO:0});
+  });
+}
+
+/* ---------- MOMMY SIGNAL ---------- */
+const blip = {x:200, y:200, fx:200, fy:200, tx:200, ty:200, t0:-1e9, dur:900};
+const easeInOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+let pingT = -9, prevD = 0, waveMax = 42, wallsReady = false, activeRoom = null;
+
+function moveMommy(id, instant){
+  let r = rooms.find(x => x.id === id);
+  const ok = id === 'away' || (r && (PICKABLE.has(id) || id === HOME_ROOM));
+  if (!ok){ id = 'kitchen'; r = rooms.find(x => x.id === id); }
+  T.room = id;
+  T.home = id === HOME_ROOM;
+
+  if (id !== 'away' && T.label === AWAY_LABEL){ T.label = HOME_LABEL; T.act = ''; T.actIcon = 'mom'; }
+  save();
+
+  const [x, y] = id === 'away' ? toView(AWAY.x, AWAY.y) : toView(r.bx ?? r.cx, r.by ?? r.cy);
+  if (instant){
+    Object.assign(blip, {x, y, fx:x, fy:y, tx:x, ty:y, t0:-1e9});
+  } else {
+    blip.fx = blip.x; blip.fy = blip.y; blip.tx = x; blip.ty = y;
+    blip.dur = Math.min(1400, 600 + Math.hypot(x - blip.fx, y - blip.fy) * 3.5);
+    blip.t0 = performance.now();
+  }
+
+  if (id === 'away'){
+    $('waveClip').setAttribute('clip-path', 'url(#scope)');
+    waveMax = AWAY_WAVE; activeRoom = null; buildWalls(null);
+  } else {
+    $('roomClipPoly').setAttribute('points', r.pts);
+    $('waveClip').setAttribute('clip-path', 'url(#roomClip)');
+    waveMax = Math.max(20, r.waveR); activeRoom = r; buildWalls(r, x, y);
+  }
+  wallsReady = false;
+
+  const place = placeById(T.awayDest);
+  $('blipIcon').setAttribute('href', id === 'away' ? `#ic-${place.icon}` : T.home ? '#ic-home' : '#ic-mom');
+  pingT = performance.now() / 1000;
+
+  document.querySelectorAll('.room').forEach(g => g.classList.toggle('on', g.dataset.id === id));
+  document.querySelectorAll('#roomChips button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  $('where').classList.toggle('away', id === 'away');
+  $('where').classList.toggle('home', T.home);
+  $('where').innerHTML = id === 'away' ? `${icon(place.icon)}<span>Mommy ${place.went}</span>`
+    : T.home ? `${icon('home')}<span>Mommy is <b>home</b>!</span>`
+    : `${icon(r.icon)}<span>Mommy is in the <b>${esc(r.name)}</b></span>`;
+  update();
+}
+
+function roomTime(f){
+  if (counting) return;
+  ensureAudio();
+  moveMommy(f.room); showRadar();
+  T.label = HOME_LABEL; T.act = f.act; T.actIcon = f.icon;
+  const add = f.add * 60000, now = Date.now();
+
+  if (T.running){
+    const left = Math.max(0, T.endAt - now) + add;
+    T.total = T.remaining = left; T.endAt = now + left;
+    save(); update(); flashClock('bumpUp'); toast(`+${f.add} min`);
+    return;
+  }
+  const paused = !T.finished && T.remaining < T.total;
+  const base = (!T.finished && (paused || FINDER_ALWAYS_ADD)) ? T.remaining : 0;
+  T.total = T.remaining = base + add;
+  T.finished = false; T.endAt = null;
+  save(); update(); flashClock('bumpUp'); toast(`+${f.add} min`);
+  toggle();
+}
+
+function toast(text, long){
+  const el = $('toast');
+  el.textContent = text;
+  el.classList.remove('show', 'long'); void el.offsetWidth;
+  el.classList.add(long ? 'long' : 'show');
+}
+
+/* ---------- "MOMMY'S HOME!" ---------- */
+let celTimer = null;
+function mommyHome(){
+  ensureAudio();
+  cancelCountdown();
+  closeEdit(); closeAway();
+  Object.assign(T, {total:HOME.resetMin * 60000, remaining:HOME.resetMin * 60000, endAt:null,
+                    running:false, finished:false, label:HOME_LABEL, act:'Home', actIcon:'home'});
+  moveMommy(HOME_ROOM);
+  celebrate();
+}
+function celebrate(){
+  const cel = $('cel'), hearts = $('hearts');
+  hearts.innerHTML = '';
+  for (let i = 0; i < HOME.hearts; i++){
+    const s = 22 + Math.random() * 40;
+    const el = document.createElementNS(NS, 'svg');
+    el.setAttribute('class', 'heart'); el.setAttribute('viewBox', '0 0 24 24');
+    el.setAttribute('width', s); el.setAttribute('height', s);
+    el.innerHTML = '<use href="#ic-heart"/>';
+    el.style.left = (Math.random() * 94) + '%';
+    el.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    el.style.animationDelay = (Math.random() * .9) + 's';
+    el.style.setProperty('--rot', (Math.random() * 80 - 40) + 'deg');
+    hearts.appendChild(el);
+  }
+  const t = $('celTitle'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  cel.hidden = false;
+  homeJingle();
+  speakHome();
+  clearTimeout(celTimer);
+  celTimer = setTimeout(closeCel, HOME.celebrateMs);
+}
+function closeCel(){
+  clearTimeout(celTimer);
+  if ($('cel').hidden) return;
+  $('cel').hidden = true; $('hearts').innerHTML = '';
+  showRadar();
+}
+$('cel').onclick = closeCel;
+$('homeBtn').onclick = mommyHome;
+
+/* ---------- Animation loop ---------- */
+const waveEls = [...document.querySelectorAll('#waves .wave')];
+const ghostEls = [...document.querySelectorAll('#ghosts circle')];
+const prevR = waveEls.map(() => 13);
+const firstHit = waveEls.map(() => false);
+const hist = [];
+const WAVE = {period:2, from:13, startOpacity:.55};
+const easeOutQuad = q => 1 - (1 - q) * (1 - q);
+
+function frame(now){
+  requestAnimationFrame(frame);
+  try { draw(now); } catch(err){ console.error(err); }
+}
+
+function draw(now){
+  const t = now / 1000;
+
+  const p = Math.min(1, (now - blip.t0) / blip.dur);
+  const e = easeInOutCubic(p);
+  blip.x = blip.fx + (blip.tx - blip.fx) * e;
+  blip.y = blip.fy + (blip.ty - blip.fy) * e;
+  const hop = p < 1 ? 1 + .3 * Math.sin(Math.PI * p) : 1;
+  $('blip').setAttribute('transform', `translate(${blip.x.toFixed(2)} ${blip.y.toFixed(2)}) scale(${hop.toFixed(3)})`);
+  $('waves').setAttribute('transform', `translate(${blip.x.toFixed(2)} ${blip.y.toFixed(2)})`);
+
+  hist.push([blip.x, blip.y]); if (hist.length > 40) hist.shift();
+  ghostEls.forEach((g, k) => {
+    const [gx, gy] = hist[Math.max(0, hist.length - 1 - (k + 1) * 5)];
+    const d = Math.hypot(gx - blip.x, gy - blip.y);
+    g.setAttribute('cx', gx.toFixed(2)); g.setAttribute('cy', gy.toFixed(2));
+    g.setAttribute('r', 7 - k);
+    g.setAttribute('opacity', (Math.min(.5, d / 12) * (1 - k / 6)).toFixed(3));
+  });
+
+  const beam = sweepAngle(t) - 90;
+
+  rooms.forEach(r => {
+    if (r.id === T.room) return;
+    const dd = ((beam - r.ang) % 360 + 360) % 360;
+    const gl = Math.max(0, 1 - dd / 110);
+    const pick = PICKABLE.has(r.id);
+    r.poly.style.fill = `rgba(43,255,136,${((pick ? .05 : .02) + (pick ? .2 : .07) * gl * gl).toFixed(3)})`;
+  });
+
+  const ang = Math.atan2(blip.y - 200, blip.x - 200) * 180 / Math.PI;
+  const d = ((beam - ang) % 360 + 360) % 360;
+  if (d < prevD) pingT = t;
+  prevD = d;
+  const ping = Math.max(0, 1 - (t - pingT) / 1.2);
+  $('blipFlash').setAttribute('r', (15 + 8 * ping).toFixed(2));
+  $('blipFlash').setAttribute('opacity', (.15 + .6 * ping).toFixed(3));
+
+  const arrive = p < 1 ? Math.max(0, (p - .6) / .4) : 1;
+  const sinceArrive = Math.max(0, (now - (blip.t0 + blip.dur)) / 1000);
+  waveEls.forEach((c, i) => {
+    const q = ((p < 1 ? t : sinceArrive) / WAVE.period + i / waveEls.length) % 1;
+    const r = WAVE.from + (waveMax - WAVE.from) * easeOutQuad(q);
+    c.setAttribute('r', r.toFixed(2));
+    c.setAttribute('opacity', (WAVE.startOpacity * (1 - q) * arrive).toFixed(3));
+
+    const restarted = r < prevR[i];
+    if (restarted) firstHit[i] = false;
+    if (p >= 1 && wallsReady){
+      walls.forEach(w => {
+        const crossed = restarted ? w.d <= r : (prevR[i] < w.d && w.d <= r);
+        if (crossed){
+          w.hitT = t; w.hitO = Math.max(WALL.minBright, 1 - q);
+          if (SOUND.everyWall || !firstHit[i]) bloop(w.hitO, 1 - Math.min(1, w.d / waveMax));
+          firstHit[i] = true;
+        }
+      });
+    }
+    prevR[i] = r;
+  });
+  if (p >= 1 && !wallsReady) wallsReady = true;
+
+  let roomBoost = 0;
+  walls.forEach(w => {
+    const f = Math.max(0, 1 - (t - w.hitT) / WALL.flashTime);
+    const fe = f * f * w.hitO;
+    w.line.setAttribute('stroke-opacity', fe.toFixed(3));
+    w.line.setAttribute('stroke-width', (1.5 + WALL.maxWidth * fe).toFixed(2));
+    w.sp.setAttribute('r', (f > 0 ? 2 + WALL.splashSize * (1 - f) : 0).toFixed(2));
+    w.sp.setAttribute('opacity', (f * w.hitO).toFixed(3));
+    roomBoost = Math.max(roomBoost, fe);
+  });
+  if (activeRoom) activeRoom.poly.style.fill = `rgba(255,79,163,${(.1 + .22 * roomBoost).toFixed(3)})`;
+
+  const hb = (t % 1.1) / 1.1;
+  const k = hb < .12 ? hb / .12 : hb < .25 ? 1 - (hb - .12) / .13 : hb < .37 ? .6 * (hb - .25) / .12 : hb < .5 ? .6 * (1 - (hb - .37) / .13) : 0;
+  $('blipCore').setAttribute('r', (13 + 2.5 * k).toFixed(2));
+}
+
+/* ---------- Quick activities ---------- */
+const acts = [
+  {name:'Taking a bath',   icon:'tub',    room:'masterbath', min:30},
+  {name:'Shower',          icon:'shower', room:'masterbath', min:15},
+  {name:'Getting dressed', icon:'hanger', room:'master',     min:10},
+  {name:'Resting',         icon:'moon',   room:'master',     min:20},
+  {name:'Cooking',         icon:'pan',    room:'kitchen',    min:45},
+  {name:'Snack time',      icon:'jar',    room:'kitchen',    min:10},
+  {name:'Left the house',  icon:'car',    room:'away'}
+];
+acts.forEach(a => {
+  const b = document.createElement('button');
+  if (a.room === 'away') b.className = 'warn';
+  b.innerHTML = `${icon(a.icon)}${esc(a.name)}`;
+  b.onclick = () => {
+    if (a.room === 'away'){ openAway(); return; }
+    if (counting) return;
+    moveMommy(a.room); T.act = a.name; T.actIcon = a.icon; setTime(a.min * 60000, false); showRadar();
+  };
+  $('chips').appendChild(b);
+});
+
+/* ---------- PINK "WHERE IS MOMMY GOING?" DIALOG ---------- */
+let selPlace = 'store';
+function renderPlaces(){
+  $('destGrid').innerHTML = PLACES.map(p =>
+    `<button type="button" class="dest${p.id === selPlace ? ' on' : ''}" data-p="${p.id}">
+       ${icon(p.icon)}<span>${esc(p.name)}</span><small>${fmtMin(placeMin(p))}</small></button>`).join('');
+}
+function pickPlace(id){
+  selPlace = id;
+  const m = placeMin(placeById(id));
+  $('aH').value = Math.floor(m / 60); $('aM').value = m % 60;
+  renderPlaces();
+}
+$('destGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (b) pickPlace(b.dataset.p);
+});
+function openAway(){
+  if (counting) return;
+  pickPlace(T.awayDest || 'store');
+  $('awayModal').hidden = false;
+}
+const closeAway = () => { $('awayModal').hidden = true; };
+$('aCancel').onclick = closeAway;
+$('awayModal').addEventListener('click', e => { if (e.target.id === 'awayModal') closeAway(); });
+$('aStart').onclick = () => {
+  ensureAudio();
+  const h = Math.max(0, parseInt($('aH').value) || 0), m = Math.max(0, parseInt($('aM').value) || 0);
+  const mins = h * 60 + m || 1;
+  const place = placeById(selPlace);
+  T.awayTimes[place.id] = mins;
+  T.awayDest = place.id;
+  closeAway();
+  moveMommy('away'); showRadar();
+  T.label = AWAY_LABEL; T.act = place.name; T.actIcon = place.icon;
+  setTime(mins * 60000, true);
+};
+
+/* ---------- 3-2-1-GO COUNTDOWN ---------- */
+const COUNTDOWN = {enabled:true, from:3, stepMs:800, goWord:'GO', beep:660, goBeep:1320, goBeepSec:.4, startAfterDing:true};
+let counting = false, cdTimer = null, startTimer = null;
+
+function popEl(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+
+function cancelCountdown(){
+  if (!counting) return;
+  clearTimeout(cdTimer); clearTimeout(startTimer);
+  $('cd').hidden = true; $('cd').onclick = null;
+  document.body.classList.remove('counting');
+  counting = false;
+}
+
+function runCountdown(done){
+  const begin = () => { counting = false; done(); update(); flashClock('launch'); };
+  if (!COUNTDOWN.enabled){ begin(); return; }
+
+  counting = true;
+  document.body.classList.add('counting');
+  update();
+  const cd = $('cd'), num = $('cdNum'), ring = $('cdRing'), sub = $('cdSub');
+  [num, ring].forEach(el => el.style.animationDuration = COUNTDOWN.stepMs + 'ms');
+  cd.hidden = false;
+
+  let n = COUNTDOWN.from, started = false;
+  const start = () => { if (started) return; started = true; clearTimeout(startTimer); begin(); };
+  const close = () => {
+    clearTimeout(cdTimer);
+    cd.hidden = true; cd.onclick = null;
+    document.body.classList.remove('counting');
+    start();
+  };
+  cd.onclick = close;
+
+  const step = () => {
+    if (n > 0){
+      num.textContent = n; num.classList.remove('go'); ring.classList.remove('go');
+      sub.textContent = 'Get ready';
+      beep(COUNTDOWN.beep, .16);
+      popEl(num); popEl(ring);
+      n--; cdTimer = setTimeout(step, COUNTDOWN.stepMs);
+    } else {
+      num.textContent = COUNTDOWN.goWord; num.classList.add('go'); ring.classList.add('go');
+      sub.textContent = 'Mommy timer started';
+      beep(COUNTDOWN.goBeep, COUNTDOWN.goBeepSec);
+      popEl(num); popEl(ring);
+      startTimer = setTimeout(start, COUNTDOWN.startAfterDing ? COUNTDOWN.goBeepSec * 1000 : 0);
+      cdTimer = setTimeout(close, Math.max(COUNTDOWN.stepMs, COUNTDOWN.goBeepSec * 1000 + 300));
+    }
+  };
+  step();
+}
+
+/* ---------- COUNTDOWN TIMER ---------- */
+function fmt(ms){
+  const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  const p = n => String(n).padStart(2, '0');
+  return h ? `${h}:${p(m)}:${p(sec)}` : `${p(m)}:${p(sec)}`;
+}
+function setTime(ms, autostart){
+  T.total = T.remaining = Math.max(60000, ms);
+  T.running = false; T.finished = false; T.endAt = null;
+  if (autostart) toggle(); else { save(); update(); }
+}
+function toggle(){
+  ensureAudio();
+  if (counting) return;
+  if (T.running){
+    T.remaining = Math.max(0, T.endAt - Date.now()); T.running = false; T.endAt = null;
+    save(); update(); return;
+  }
+  if (T.finished || T.remaining <= 0){ T.remaining = T.total; T.finished = false; }
+  save();
+  runCountdown(() => {
+    if (T.running) return;
+    T.endAt = Date.now() + T.remaining;
+    T.running = true; T.finished = false;
+    save();
+  });
+}
+
+const ADJUST = {minLeft:60000};
+function adjustMinutes(deltaMin){
+  if (counting) return;
+  const now = Date.now();
+  if (T.finished && deltaMin < 0) return;
+  const left = T.finished ? 0 : (T.running ? Math.max(0, T.endAt - now) : T.remaining);
+  const next = Math.max(ADJUST.minLeft, left + deltaMin * 60000);
+  T.total = T.remaining = next;
+  T.endAt = now + next;
+  T.running = true; T.finished = false;
+  save(); update();
+  flashClock(deltaMin > 0 ? 'bumpUp' : 'bumpDown');
+}
+function flashClock(cls){
+  const el = $('clockWrap');
+  el.classList.remove('bumpUp', 'bumpDown', 'launch');
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+/* ---------- Spoken alerts near the end ---------- */
+let lastRem = null;   // remaining time on the previous tick (only while running)
+const warnLabel = () => ALERTS.warnAtSec >= 60 ? `${Math.round(ALERTS.warnAtSec / 60)} min left` : `${ALERTS.warnAtSec} sec left`;
+
+function warnAlert(){
+  if (!ALERTS.enabled) return;
+  say(T.room === 'away' ? ALERTS.warnAway : ALERTS.warnHome);
+  toast(warnLabel(), true);
+}
+function doneAlert(){
+  if (!ALERTS.enabled) return;
+  say(T.room === 'away' ? ALERTS.doneAway : ALERTS.doneHome, ALERTS.doneDelayMs);
+  toast("Time's up", true);
+}
+
+let lastAct = null, lastBtn = null, lastTxt = null;
+function update(){
+  if (T.running){
+    T.remaining = Math.max(0, T.endAt - Date.now());
+    const thr = ALERTS.warnAtSec * 1000;
+    // Only warn when the clock actually counts down past the mark
+    if (lastRem !== null && lastRem > thr && T.remaining <= thr && T.remaining > 0) warnAlert();
+    if (T.remaining === 0){
+      T.running = false; T.finished = true; T.endAt = null; save();
+      chime(); doneAlert();
+    }
+  }
+  lastRem = T.running ? T.remaining : null;
+
+  const frac = T.total ? Math.min(1, 1 - T.remaining / T.total) : 0;
+  const isHome = T.home && !T.running && !counting;
+
+  $('tLabel').textContent = T.label;
+  const actKey = T.actIcon + '|' + T.act;
+  if (actKey !== lastAct){ lastAct = actKey; $('tAct').innerHTML = T.act ? `${icon(T.actIcon || 'mom')}<span>${esc(T.act)}</span>` : ''; }
+
+  const txt = T.finished ? '00:00' : fmt(T.remaining);
+  if (txt !== lastTxt){
+    lastTxt = txt;
+    $('tClock').innerHTML = txt.replace(/:/g, '<span class="colon">:</span>');
+    $('tGhost').textContent = txt.replace(/\d/g, '8');
+  }
+  $('clockWrap').classList.toggle('armed', counting);
+  $('tClock').classList.toggle('blink', T.running && (T.remaining % 1000) < 500);
+  $('tClock').classList.toggle('low', !T.finished && T.remaining < 60000);
+  $('tClock').classList.toggle('done', T.finished);
+  $('tFill').style.width = (frac * 100) + '%';
+
+  const state = counting ? 'ready' : T.running ? 'pause' : T.finished ? 'again' : 'start';
+  const btnKey = state + (isHome ? '-home' : '');
+  if (btnKey !== lastBtn){
+    lastBtn = btnKey;
+    const html = state === 'ready' ? `${icon('timer')}Get ready`
+               : state === 'pause' ? `${icon('pause')}Pause`
+               : state === 'again' ? `${icon('play')}Start again`
+               : `${icon('play')}Start`;
+    ['tStart', 'bigStart'].forEach(id => {
+      $(id).innerHTML = html;
+      $(id).classList.toggle('idle', (state === 'start' || state === 'again') && !isHome);
+      $(id).classList.toggle('ready', state === 'ready');
+    });
+  }
+  $('homeBtn').classList.toggle('nudge', T.finished && !counting);
+  document.title = (T.running ? txt + ' - ' : '') + 'Mommy Radar';
+
+  $('fill').style.width = (frac * 100) + '%';
+  $('walker').style.left = `calc(${frac * 82}% + 26px)`;
+  const away = T.room === 'away';
+  const msg = $('msg');
+  msg.classList.toggle('done', T.finished && !counting);
+  msg.classList.toggle('isHome', isHome && !T.finished);
+  if (counting)                       msg.textContent = 'Get ready...';
+  else if (T.finished)                msg.textContent = away ? 'Mommy is home!' : 'Mommy is all done!';
+  else if (isHome)                    msg.textContent = 'Mommy is home - hugs!';
+  else if (!T.running && frac === 0)  msg.textContent = 'Press the red start button';
+  else if (!T.running)                msg.textContent = 'Paused';
+  else if (T.remaining < 60000)       msg.textContent = 'Almost here - get ready for hugs!';
+  else if (frac > .5)                 msg.textContent = 'More than halfway there!';
+  else                                msg.textContent = away ? 'Mommy is out - home soon' : 'Mommy is busy - play and check back';
+}
+function chime(){
+  if (!audio) return;
+  [523, 659, 784, 1047].forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .22;
+    o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+    g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .4);
+    o.start(t); o.stop(t + .45);
+  });
+}
+
+$('tStart').onclick   = toggle;
+$('bigStart').onclick = toggle;
+$('resetBtn').onclick = () => { if (!counting) setTime(T.total, false); };
+$('plusBtn').onclick  = () => adjustMinutes(+1);
+$('minusBtn').onclick = () => adjustMinutes(-1);
+
+/* ---------- Edit popup ---------- */
+const PICK = ['mom','tub','shower','hanger','pan','jar','moon','bed','car','cart','work','home','star'];
+let selIcon = 'mom';
+function renderPick(){
+  $('icPick').innerHTML = PICK.map(n => `<button type="button" data-ic="${n}" class="${n === selIcon ? 'on' : ''}" aria-label="${n}">${icon(n)}</button>`).join('');
+}
+$('icPick').addEventListener('click', e => {
+  const b = e.target.closest('[data-ic]'); if (!b) return;
+  e.preventDefault(); selIcon = b.dataset.ic; renderPick();
+});
+[5, 10, 15, 30, 45, 60].forEach(m => {
+  const b = document.createElement('button');
+  b.textContent = m === 60 ? '1 hr' : `${m} min`;
+  b.onclick = () => { $('eH').value = Math.floor(m / 60); $('eM').value = m % 60; };
+  $('presets').appendChild(b);
+});
+function openEdit(){
+  if (counting) return;
+  const mins = T.running ? Math.ceil(T.remaining / 60000) : Math.round(T.total / 60000);
+  $('eLabel').value = T.label; $('eAct').value = T.act;
+  $('eH').value = Math.floor(mins / 60); $('eM').value = mins % 60;
+  $('eStart').checked = true;
+  selIcon = T.actIcon || 'mom'; renderPick();
+  $('modal').hidden = false;
+}
+const closeEdit = () => { $('modal').hidden = true; };
+$('tEdit').onclick = openEdit;
+$('eCancel').onclick = closeEdit;
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeEdit(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeEdit(); closeAway(); closeCel(); } });
+$('eSave').onclick = () => {
+  if (counting) return;
+  const h = Math.max(0, parseInt($('eH').value) || 0), m = Math.max(0, parseInt($('eM').value) || 0);
+  T.label = $('eLabel').value.trim() || DEF.label;
+  T.act = $('eAct').value.trim();
+  T.actIcon = selIcon;
+  closeEdit();
+  setTime((h * 60 + m || 1) * 60000, $('eStart').checked);
+};
+
+/* ---------- Start up ---------- */
+if (T.running && T.endAt <= Date.now()){ T.running = false; T.finished = true; T.remaining = 0; T.endAt = null; save(); }
+renderSoundBtn();
+moveMommy(T.room, true);
+update();
+setInterval(update, 250);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+
+							<script>
+                            	const ALERTS = {
+  enabled: true,
+  warnAtSec: 60,
+  warnHome: ["Mommy's almost done!", "One more minute!"],
+  warnAway: ["Mommy's almost home!", "One more minute!"],
+  doneHome: ["Mommy's all done!"],
+  doneAway: ["Mommy will be home any second!"],
+  doneDelayMs: 1100
+};
+							</script>
+                        </body>
+                        </html>
+                    
