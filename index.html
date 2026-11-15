@@ -1,980 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unified Config - Configure Products</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --dds-color-neutral-white: #FFFFFF;
-            --dds-color-slate-20: #C5D4E3;
-            --dds-color-text-primary: #1D2C3B;
-            --dds-color-text-secondary: #293B4D;
-            --dds-color-text-brand-rest: #0063B8;
-            --dds-color-background-surface-primary: #FFFFFF;
-            --dds-color-background-neutral-subtle-rest: #F0F2FA;
-            --dds-color-background-brand-base-rest: #0672CB;
-            --dds-color-border-neutral-pale: #C5D4E3;
-            --dds-button-background-ghost-rest: rgba(64, 88, 109, 0);
-            --dds-border-radius-xs: 2px;
-            --dds-border-radius-sm: 4px;
-            --dds-border-radius-2xl: 32px;
-            --dds-spacing-xs: 4px;
-            --dds-spacing-sm: 8px;
-            --dds-spacing-md: 12px;
-            --dds-spacing-lg: 16px;
-            --dds-spacing-xl: 24px;
-            --dds-spacing-2xl: 32px;
-            --dds-typography-font-family-base: 'Roboto', sans-serif;
-            --dds-typography-heading-6-size-default: 16px;
-            --dds-typography-heading-6-weight-default: 500;
-            --dds-typography-heading-6-line-height-default: 24px;
-            --dds-typography-body-2-size: 16px;
-            --dds-typography-body-2-weight-default: 400;
-            --dds-typography-body-2-weight-strong: 600;
-            --dds-typography-body-2-line-height: 24px;
-            --dds-typography-body-3-size: 14px;
-            --dds-typography-body-3-weight-default: 400;
-            --dds-typography-body-3-line-height: 20px;
-            --dds-typography-caption-size: 12px;
-            --dds-typography-caption-weight-default: 400;
-            --dds-typography-caption-weight-strong: 700;
-            --dds-typography-caption-line-height: 20px;
-        }
-
-        body {
-            font-family: var(--dds-typography-font-family-base);
-            background-color: var(--dds-color-neutral-white);
-            color: var(--dds-color-text-primary);
-            min-height: 100vh;
-        }
-
-        /* Masthead */
-        .masthead {
-            background-color: #D2D2D2;
-            width: 100%;
-        }
-
-        .masthead-inner {
-            background-color: var(--dds-color-neutral-white);
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 16px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo img {
-            height: 32px;
-            width: auto;
-        }
-
-        .utility-items {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .utility-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-            border-radius: var(--dds-border-radius-xs);
-            transition: background-color 0.2s;
-        }
-
-        .utility-item:hover {
-            background-color: var(--dds-color-background-neutral-subtle-rest);
-        }
-
-        .utility-item img {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* Second Level Navigation */
-        .second-level-nav {
-            background-color: var(--dds-color-background-neutral-subtle-rest);
-            padding: 16px 48px;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .product-holder {
-            background-color: var(--dds-color-background-neutral-subtle-rest);
-            border-radius: 40px;
-            padding: 8px 24px 8px 8px;
-            box-shadow: 0px 4px 10px rgba(197, 212, 227, 0.1);
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .product-dropdown {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--dds-color-background-surface-primary);
-            padding: 4px 16px;
-            border-radius: var(--dds-border-radius-2xl);
-            cursor: pointer;
-            width: 400px;
-            transition: box-shadow 0.2s;
-        }
-
-        .product-dropdown:hover {
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .product-dropdown img {
-            width: 20px;
-            height: 20px;
-        }
-
-        .product-dropdown span {
-            flex: 1;
-            font-size: var(--dds-typography-body-2-size);
-            font-weight: var(--dds-typography-body-2-weight-default);
-            color: var(--dds-color-text-primary);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .product-dropdown .chevron {
-            width: 16px;
-            height: 16px;
-        }
-
-        .product-actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        .action-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: var(--dds-border-radius-2xl);
-            font-size: var(--dds-typography-body-3-size);
-            font-weight: var(--dds-typography-body-3-weight-default);
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s;
-        }
-
-        .action-btn.tertiary {
-            background-color: transparent;
-            color: var(--dds-color-text-primary);
-        }
-
-        .action-btn.tertiary:hover {
-            background-color: rgba(0, 99, 184, 0.1);
-        }
-
-        .action-btn.primary {
-            background-color: var(--dds-color-background-brand-base-rest);
-            color: var(--dds-color-neutral-white);
-        }
-
-        .action-btn.primary:hover {
-            background-color: #0055a8;
-        }
-
-        .action-btn img {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 32px 48px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .config-section {
-            background-color: var(--dds-color-background-surface-primary);
-            border: 1px solid var(--dds-color-border-neutral-pale);
-            border-radius: var(--dds-border-radius-sm);
-            overflow: hidden;
-        }
-
-        .config-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px;
-            border-bottom: 1px solid var(--dds-color-border-neutral-pale);
-        }
-
-        .config-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .config-title img {
-            width: 24px;
-            height: 24px;
-        }
-
-        .config-title h3 {
-            font-size: var(--dds-typography-heading-6-size-default);
-            font-weight: var(--dds-typography-heading-6-weight-default);
-            color: var(--dds-color-text-secondary);
-            line-height: var(--dds-typography-heading-6-line-height-default);
-        }
-
-        .config-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .icon-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            background-color: var(--dds-button-background-ghost-rest);
-            border: none;
-            border-radius: var(--dds-border-radius-xs);
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .icon-btn:hover {
-            background-color: rgba(0, 99, 184, 0.1);
-        }
-
-        .icon-btn img {
-            width: 20px;
-            height: 20px;
-        }
-
-        .config-body {
-            padding: 16px;
-        }
-
-        .config-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px;
-            border-bottom: 1px solid var(--dds-color-border-neutral-pale);
-        }
-
-        .config-item:last-child {
-            border-bottom: none;
-        }
-
-        .config-item-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .config-item-icon {
-            width: 24px;
-            height: 24px;
-        }
-
-        .config-item-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .config-item-name {
-            font-size: var(--dds-typography-body-2-size);
-            font-weight: var(--dds-typography-body-2-weight-strong);
-            color: var(--dds-color-text-primary);
-        }
-
-        .config-item-desc {
-            font-size: var(--dds-typography-body-3-size);
-            font-weight: var(--dds-typography-body-3-weight-default);
-            color: var(--dds-color-text-secondary);
-        }
-
-        .config-item-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .badge {
-            background-color: var(--dds-color-background-neutral-subtle-rest);
-            padding: 4px 8px;
-            border-radius: var(--dds-border-radius-xs);
-            font-size: var(--dds-typography-caption-size);
-            font-weight: var(--dds-typography-caption-weight-strong);
-            color: var(--dds-color-text-secondary);
-        }
-
-        /* Notification Panel */
-        .notification-panel {
-            position: fixed;
-            top: 56px;
-            right: 16px;
-            width: 438px;
-            background-color: var(--dds-color-background-neutral-subtle-rest);
-            border: 1px solid var(--dds-color-border-neutral-pale);
-            border-radius: var(--dds-border-radius-sm);
-            z-index: 1000;
-            display: none;
-            flex-direction: column;
-        }
-
-        .notification-panel.open {
-            display: flex;
-        }
-
-        .notification-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 16px 9px;
-            border-bottom: 1px solid var(--dds-color-border-neutral-pale);
-        }
-
-        .notification-title {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .notification-title img {
-            width: 20px;
-            height: 20px;
-        }
-
-        .notification-title h3 {
-            font-size: var(--dds-typography-heading-6-size-default);
-            font-weight: var(--dds-typography-heading-6-weight-default);
-            color: var(--dds-color-text-secondary);
-        }
-
-        .notification-filter {
-            padding: 12px 16px;
-        }
-
-        .dropdown {
-            width: 240px;
-            height: 32px;
-            background-color: var(--dds-color-background-surface-primary);
-            border: 1px solid var(--dds-color-border-neutral-pale);
-            border-radius: var(--dds-border-radius-xs);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 8px;
-            cursor: pointer;
-        }
-
-        .dropdown span {
-            font-size: var(--dds-typography-body-3-size);
-            font-weight: var(--dds-typography-body-3-weight-default);
-            color: var(--dds-color-text-primary);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .dropdown img {
-            width: 16px;
-            height: 16px;
-        }
-
-        .notification-tabs {
-            display: flex;
-            border-bottom: 2px solid var(--dds-color-border-neutral-pale);
-        }
-
-        .tab {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 24px;
-            cursor: pointer;
-            font-size: var(--dds-typography-body-2-size);
-            font-weight: var(--dds-typography-body-2-weight-default);
-            color: var(--dds-color-text-primary);
-            border-bottom: 2px solid transparent;
-            margin-bottom: -2px;
-            transition: all 0.2s;
-        }
-
-        .tab.active {
-            font-weight: var(--dds-typography-body-2-weight-strong);
-            color: var(--dds-color-text-brand-rest);
-            border-bottom-color: var(--dds-color-background-brand-base-rest);
-        }
-
-        .tab:hover:not(.active) {
-            color: var(--dds-color-text-brand-rest);
-        }
-
-        .notification-content {
-            padding: 16px;
-            max-height: 400px;
-            overflow-y: auto;
-        }
-
-        .notification-item {
-            display: flex;
-            gap: 12px;
-            padding: 12px;
-            border-bottom: 1px solid var(--dds-color-border-neutral-pale);
-        }
-
-        .notification-item:last-child {
-            border-bottom: none;
-        }
-
-        .notification-icon {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .notification-text {
-            flex: 1;
-        }
-
-        .notification-text h4 {
-            font-size: var(--dds-typography-body-2-size);
-            font-weight: var(--dds-typography-body-2-weight-strong);
-            color: var(--dds-color-text-primary);
-            margin-bottom: 4px;
-        }
-
-        .notification-text p {
-            font-size: var(--dds-typography-body-3-size);
-            font-weight: var(--dds-typography-body-3-weight-default);
-            color: var(--dds-color-text-secondary);
-        }
-
-        .notification-time {
-            font-size: var(--dds-typography-caption-size);
-            font-weight: var(--dds-typography-caption-weight-default);
-            color: var(--dds-color-text-secondary);
-        }
-
-        /* Dropdown Menu */
-        .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background-color: var(--dds-color-background-surface-primary);
-            border: 1px solid var(--dds-color-border-neutral-pale);
-            border-radius: var(--dds-border-radius-xs);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            z-index: 100;
-            display: none;
-            min-width: 200px;
-        }
-
-        .dropdown-menu.open {
-            display: block;
-        }
-
-        .dropdown-item {
-            padding: 8px 16px;
-            cursor: pointer;
-            font-size: var(--dds-typography-body-3-size);
-            font-weight: var(--dds-typography-body-3-weight-default);
-            color: var(--dds-color-text-primary);
-            transition: background-color 0.2s;
-        }
-
-        .dropdown-item:hover {
-            background-color: var(--dds-color-background-neutral-subtle-rest);
-        }
-
-        /* Expand/Collapse States */
-        .config-body.collapsed {
-            display: none;
-        }
-
-        .config-item.expanded .config-item-details {
-            display: block;
-        }
-
-        .config-item-details {
-            display: none;
-            padding-top: 12px;
-            margin-top: 12px;
-            border-top: 1px solid var(--dds-color-border-neutral-pale);
-        }
-
-        .switch {
-            position: relative;
-            width: 40px;
-            height: 20px;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            transition: 0.4s;
-            border-radius: 20px;
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 2px;
-            bottom: 2px;
-            background-color: white;
-            transition: 0.4s;
-            border-radius: 50%;
-        }
-
-        input:checked + .slider {
-            background-color: var(--dds-color-background-brand-base-rest);
-        }
-
-        input:checked + .slider:before {
-            transform: translateX(20px);
-        }
-
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .second-level-nav {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .product-holder {
-                width: 100%;
-            }
-
-            .product-dropdown {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mommy Radar</title>
+<meta name="description" content="Where is Mommy? A kid-friendly radar and countdown timer.">
+<meta name="theme-color" content="#06140e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mommy Radar">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Masthead -->
-    <div class="masthead">
-        <div class="masthead-inner">
-            <div class="logo">
-                <img src="assets/logo-group.svg" alt="Dell Logo">
-            </div>
-            <div class="utility-items">
-                <div class="utility-item" id="notificationBtn" title="Notifications">
-                    <img src="assets/alarm-bell-1.svg" alt="Notifications">
-                </div>
-                <div class="utility-item" title="User">
-                    <img src="assets/icon-left.svg" alt="User">
-                </div>
-                <div class="utility-item" title="Cart">
-                    <img src="assets/chevron.svg" alt="Cart">
-                </div>
-                <div class="utility-item" title="Search">
-                    <img src="assets/icon.svg" alt="Search">
-                </div>
-            </div>
-        </div>
+
+<!-- ================= ICONS + KID-FRIENDLY PICTURES ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="art-bath" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="14" r="5" fill="currentColor" fill-opacity=".15"/>
+      <circle cx="35" cy="8" r="3.5" fill="currentColor" fill-opacity=".15"/>
+      <circle cx="31" cy="20" r="2.5" fill="currentColor" fill-opacity=".15"/>
+      <path d="M9 32V15a5 5 0 0 1 10 0v2"/>
+      <path d="M4 32h56"/>
+      <path d="M7 32h50v6a12 12 0 0 1-12 12H19A12 12 0 0 1 7 38z" fill="currentColor" fill-opacity=".2"/>
+      <path d="M15 50l-3 6M49 50l3 6"/>
+      <path d="M38 32c0-5 4-7 9-6 3 1 5 3 6 6" fill="currentColor" fill-opacity=".3"/>
+      <circle cx="47" cy="21" r="4.5" fill="currentColor" fill-opacity=".3"/>
+      <path d="M51 21l4 1-4 1.5"/>
+      <circle cx="48" cy="20" r=".8" fill="currentColor"/>
+    </symbol>
+    <symbol id="art-bed" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 8a7 7 0 1 0 7 10 6 6 0 0 1-7-10z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M30 10h6l-6 6h6M22 20h4l-4 4h4"/>
+      <rect x="6" y="24" width="7" height="26" rx="2" fill="currentColor" fill-opacity=".25"/>
+      <rect x="6" y="38" width="52" height="8" rx="2" fill="currentColor" fill-opacity=".15"/>
+      <rect x="15" y="31" width="12" height="7" rx="3.5" fill="currentColor" fill-opacity=".3"/>
+      <path d="M28 38c5-7 24-7 30 0" fill="currentColor" fill-opacity=".3"/>
+      <path d="M10 46v7M54 46v7"/>
+    </symbol>
+    <symbol id="art-kitchen" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 20c-3-3 3-5 0-9M32 18c-3-3 3-5 0-9M42 20c-3-3 3-5 0-9"/>
+      <path d="M28 30v-3h8v3"/>
+      <path d="M11 30h42"/>
+      <path d="M14 30h36v14a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="currentColor" fill-opacity=".2"/>
+      <path d="M14 35H8M50 35h6"/>
+      <circle cx="26" cy="38" r="1.3" fill="currentColor"/>
+      <circle cx="38" cy="38" r="1.3" fill="currentColor"/>
+      <path d="M27 43c3 3 7 3 10 0"/>
+      <path d="M6 56h52"/>
+    </symbol>
+    <symbol id="art-away" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 13c-2-3-7-2-7 2 0 3 7 7 7 7s7-4 7-7c0-4-5-5-7-2z" fill="currentColor" fill-opacity=".4"/>
+      <path d="M42 26l9-8 9 8v14H42z" fill="currentColor" fill-opacity=".2"/>
+      <path d="M49 40v-6h4v6"/>
+      <path d="M6 44v-6l5-9a3 3 0 0 1 3-2h18a3 3 0 0 1 3 2l5 9v6z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M10 37h30M22 28v9"/>
+      <circle cx="14" cy="46" r="4" fill="currentColor" fill-opacity=".35"/>
+      <circle cx="33" cy="46" r="4" fill="currentColor" fill-opacity=".35"/>
+      <path d="M2 31h3M1 37h3"/>
+      <path d="M2 54h60" stroke-opacity=".6"/>
+      <path d="M8 59h6M22 59h6M36 59h6M50 59h6"/>
+    </symbol>
+    <symbol id="art-home" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 15V8h6v12"/>
+      <path d="M5 31L32 8l27 23"/>
+      <path d="M12 26v30h40V26" fill="currentColor" fill-opacity=".15"/>
+      <path d="M32 38c-2-3.5-9-3.5-9 1.5 0 4.5 9 10.5 9 10.5s9-6 9-10.5c0-5-7-5-9-1.5z" fill="currentColor" fill-opacity=".5"/>
+      <path d="M4 56h56"/>
+    </symbol>
+
+    <symbol id="ic-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h11l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+    <symbol id="ic-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="ic-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+    <symbol id="ic-gym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></symbol>
+    <symbol id="ic-doctor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="ic-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></symbol>
+    <symbol id="ic-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+    <symbol id="ic-mom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 10c-3 0-5 2-5.5 5L5 21h14l-1.5-6c-.5-3-2.5-5-5.5-5z"/></symbol>
+    <symbol id="ic-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3M18.5 6.5L20 5"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+    <symbol id="ic-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="ic-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.5-7.5L4 10"/></symbol>
+    <symbol id="ic-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="ic-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="ic-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 11l6 6 6-6M4 21h16"/></symbol>
+    <symbol id="ic-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V7M6 13l6-6 6 6M4 3h16"/></symbol>
+    <symbol id="ic-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M13 7l-2 6 3 3v5M11 13l-3 8M12 9l4 3M12 9l-4 2"/></symbol>
+    <symbol id="ic-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="8" cy="9" rx="2.5" ry="4"/><path d="M6.5 16h3" stroke-linecap="round"/><ellipse cx="16" cy="13" rx="2.5" ry="4"/><path d="M14.5 20h3" stroke-linecap="round"/></symbol>
+    <symbol id="ic-hanger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 1 1 2 2v2l9 7H3l9-7"/></symbol>
+    <symbol id="ic-sofa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 17v2M19 17v2"/></symbol>
+    <symbol id="ic-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
+    <symbol id="ic-dining" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18"/><path d="M17 21V3c-2 1-3 4-3 7h3"/></symbol>
+    <symbol id="ic-toilet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="6" height="7"/><path d="M4 10h15c0 4-3 6-7 6l1 5H8l1-5c-3-1-5-3-5-6z"/></symbol>
+    <symbol id="ic-tub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/></symbol>
+    <symbol id="ic-shower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V7a4 4 0 0 1 7-2.6"/><path d="M10 6h7l-1 3h-5z"/><path d="M12 12v1M14.5 12v2M17 12v1M13 16v1M16 16v1"/></symbol>
+    <symbol id="ic-pan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="14" r="6"/><path d="M16 14h6M8 3c1 1-1 2 0 3M12 3c1 1-1 2 0 3"/></symbol>
+    <symbol id="ic-jar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8v3H8z"/><path d="M7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M7 11h10"/></symbol>
+    <symbol id="ic-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V3h12v18M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="ic-washer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M4 6h16M7 4h1"/></symbol>
+    <symbol id="ic-porch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-7 10 7M5 9v12M19 9v12M3 21h18M9 21v-6h6v6"/></symbol>
+    <symbol id="ic-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3z"/><path d="M5 13h14"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9h7z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= TOP BAR (clock in the TOP-RIGHT corner) ================= -->
+<header class="topbar">
+  <div class="tInfo">
+    <div class="tLabel"><svg class="ic"><use href="#ic-timer"/></svg><span id="tLabel">Mommy will be back in</span></div>
+    <div class="tAct" id="tAct"></div>
+  </div>
+  <div class="tBtns">
+    <button class="red idle" id="tStart"></button>
+    <button id="tEdit"><svg class="ic"><use href="#ic-edit"/></svg>Edit</button>
+    <button id="tSound" aria-label="Sound on or off"></button>
+  </div>
+  <div class="clockWrap" id="clockWrap"><span class="ghost" id="tGhost">88:88</span><span id="tClock">15:00</span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="tBar"><div id="tFill"></div></div>
+</header>
+
+<h1><svg class="ic"><use href="#ic-radar"/></svg>Where is Mommy</h1>
+
+<div class="wrap">
+  <!-- ================= RADAR ================= -->
+  <div class="radarBox">
+    <svg id="radar" viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="bg"><stop offset="0" stop-color="#0f3a26"/><stop offset="1" stop-color="#03100a"/></radialGradient>
+        <clipPath id="scope"><circle cx="200" cy="200" r="190"/></clipPath>
+        <clipPath id="roomClip" clipPathUnits="userSpaceOnUse"><polygon id="roomClipPoly" points="0,0 0,0 0,0"/></clipPath>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="wallGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#bg)" stroke="#2bff88" stroke-width="3"/>
+
+      <g clip-path="url(#scope)"><g id="plan"></g></g>
+
+      <g stroke="#2bff88" stroke-opacity=".16" fill="none" pointer-events="none">
+        <circle cx="200" cy="200" r="50"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="150"/>
+        <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/>
+      </g>
+      <g id="ticks" stroke="#2bff88" pointer-events="none"></g>
+
+      <g clip-path="url(#scope)" pointer-events="none">
+        <g id="sweepRot">
+          <animateTransform attributeName="transform" type="rotate"
+                            from="0 200 200" to="360 200 200" dur="4s" repeatCount="indefinite"/>
+          <g id="sweep"></g>
+        </g>
+      </g>
+
+      <g id="waveClip" clip-path="url(#roomClip)" pointer-events="none">
+        <g id="waves" transform="translate(200 200)">
+          <circle class="wave" r="13" fill="#ff4fa3" stroke="#ff8cc6" stroke-width="1.5" opacity="0"/>
+          <circle class="wave" r="13" fill="#ff4fa3" stroke="#ff8cc6" stroke-width="1.5" opacity="0"/>
+          <circle class="wave" r="13" fill="#ff4fa3" stroke="#ff8cc6" stroke-width="1.5" opacity="0"/>
+        </g>
+      </g>
+
+      <g clip-path="url(#scope)" pointer-events="none">
+        <g id="walls" filter="url(#wallGlow)"></g>
+        <g id="splashes"></g>
+      </g>
+
+      <g id="ghosts" pointer-events="none">
+        <circle fill="#ff4fa3" opacity="0"/><circle fill="#ff4fa3" opacity="0"/><circle fill="#ff4fa3" opacity="0"/>
+        <circle fill="#ff4fa3" opacity="0"/><circle fill="#ff4fa3" opacity="0"/>
+      </g>
+
+      <g id="blip" transform="translate(200 200)" pointer-events="none">
+        <circle id="blipFlash" r="15" fill="#ff4fa3" opacity=".3"/>
+        <circle id="blipCore" r="13" fill="#ff4fa3" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
+        <circle r="8.5" fill="#06140e"/>
+        <use id="blipIcon" href="#ic-mom" x="-6.5" y="-6.5" width="13" height="13" style="color:#2bff88"/>
+      </g>
+      <circle cx="200" cy="200" r="4" fill="#7dffb0" pointer-events="none"/>
+    </svg>
+
+    <div class="where" id="where"></div>
+
+    <div class="finder">
+      <h2><svg class="ic"><use href="#ic-pin"/></svg>Room Finder</h2>
+      <div class="tip">Tap where Mommy is - it adds time to the clock</div>
+      <div class="roomChips" id="roomChips"></div>
     </div>
+  </div>
 
-    <!-- Notification Panel -->
-    <div class="notification-panel" id="notificationPanel">
-        <div class="notification-header">
-            <div class="notification-title">
-                <img src="assets/alarm-bell.svg" alt="Notifications">
-                <h3>Notifications</h3>
-            </div>
-            <button class="icon-btn" id="closeNotification">
-                <img src="assets/minimize.svg" alt="Close">
-            </button>
-        </div>
-        <div class="notification-filter">
-            <div class="dropdown" id="filterDropdown">
-                <span>All (20)</span>
-                <img src="assets/chevron-down.svg" alt="Dropdown">
-            </div>
-        </div>
-        <div class="notification-tabs">
-            <div class="tab active" data-tab="products">Products</div>
-            <div class="tab" data-tab="orders">Orders</div>
-            <div class="tab" data-tab="alerts">Alerts</div>
-        </div>
-        <div class="notification-content">
-            <div class="notification-item">
-                <img src="assets/alert-info-cir.svg" alt="Info" class="notification-icon">
-                <div class="notification-text">
-                    <h4>Configuration Updated</h4>
-                    <p>Your product configuration has been saved successfully.</p>
-                </div>
-                <span class="notification-time">2m ago</span>
-            </div>
-            <div class="notification-item">
-                <img src="assets/pencil.svg" alt="Edit" class="notification-icon">
-                <div class="notification-text">
-                    <h4>Edit Required</h4>
-                    <p>Please review the pending changes to your configuration.</p>
-                </div>
-                <span class="notification-time">1h ago</span>
-            </div>
-            <div class="notification-item">
-                <img src="assets/network-share.svg" alt="Share" class="notification-icon">
-                <div class="notification-text">
-                    <h4>Configuration Shared</h4>
-                    <p>Your configuration has been shared with the team.</p>
-                </div>
-                <span class="notification-time">3h ago</span>
-            </div>
-        </div>
+  <!-- ================= MOMMY IS ON HER WAY ================= -->
+  <div class="card">
+    <div class="label">Mommy is on her way</div>
+    <div class="track">
+      <div class="fill" id="fill"></div>
+      <span class="walker" id="walker"><svg class="ic big"><use href="#ic-mom"/></svg></span>
+      <span class="home"><svg class="ic big"><use href="#ic-home"/></svg></span>
     </div>
+    <div class="msg" id="msg"></div>
 
-    <!-- Second Level Navigation -->
-    <div class="second-level-nav">
-        <div class="product-holder">
-            <div class="product-dropdown" id="productDropdown">
-                <img src="assets/host-server-rack.svg" alt="Product">
-                <span>PowerEdge R750 Server</span>
-                <img src="assets/chevron-down-1.svg" alt="Dropdown" class="chevron">
-            </div>
-            <div class="product-actions">
-                <button class="action-btn tertiary">
-                    <img src="assets/copy-alt.svg" alt="Copy">
-                    Copy
-                </button>
-                <button class="action-btn tertiary">
-                    <img src="assets/pencil.svg" alt="Edit">
-                    Edit
-                </button>
-                <button class="action-btn primary">
-                    Save
-                </button>
-            </div>
-        </div>
+    <button class="red idle bigStart" id="bigStart"></button>
+
+    <button class="homeBtn" id="homeBtn">
+      <svg class="art" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-home"/></svg>
+      <span>Mommy's home!</span>
+    </button>
+
+    <div class="row">
+      <button id="plusBtn"><svg class="ic"><use href="#ic-plus"/></svg>1 min</button>
+      <button id="minusBtn"><svg class="ic"><use href="#ic-minus"/></svg>1 min</button>
+      <button id="resetBtn"><svg class="ic"><use href="#ic-reset"/></svg>Reset</button>
     </div>
+    <hr>
+    <small>Quick activities - sets room and timer</small>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Configuration Section 1 -->
-        <div class="config-section">
-            <div class="config-header">
-                <div class="config-title">
-                    <img src="assets/objects.svg" alt="Configuration">
-                    <h3>System Configuration</h3>
-                </div>
-                <div class="config-actions">
-                    <button class="icon-btn" id="expandAll1" title="Expand All">
-                        <img src="assets/expand-all-btn.svg" alt="Expand All">
-                    </button>
-                    <button class="icon-btn" id="collapseAll1" title="Collapse All">
-                        <img src="assets/collapse-all-btn.svg" alt="Collapse All">
-                    </button>
-                </div>
-            </div>
-            <div class="config-body" id="configBody1">
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/slot.svg" alt="Slot" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Processor</span>
-                            <span class="config-item-desc">Intel Xeon Gold 6326</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <span class="badge">2x</span>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/slot-1.svg" alt="Slot" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Memory</span>
-                            <span class="config-item-desc">64GB DDR4 ECC</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <span class="badge">8x</span>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/slot-2.svg" alt="Slot" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Storage</span>
-                            <span class="config-item-desc">1.92TB SSD NVMe</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <span class="badge">4x</span>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- ================= "MOMMY'S HOME!" CELEBRATION ================= -->
+<div class="cel" id="cel" hidden role="status" aria-live="assertive">
+  <div id="hearts"></div>
+  <svg class="celArt" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-home"/></svg>
+  <div class="celTitle" id="celTitle">Mommy's home!</div>
+  <div class="celSub" id="celSub"><svg class="ic" aria-hidden="true"><use href="#ic-sound"/></svg><span>Time for hugs</span></div>
+  <div class="celSkip">Tap to close</div>
+</div>
 
-        <!-- Configuration Section 2 -->
-        <div class="config-section">
-            <div class="config-header">
-                <div class="config-title">
-                    <img src="assets/base-switch-small.svg" alt="Network">
-                    <h3>Network Configuration</h3>
-                </div>
-                <div class="config-actions">
-                    <button class="icon-btn" id="expandAll2" title="Expand All">
-                        <img src="assets/expand-all-btn.svg" alt="Expand All">
-                    </button>
-                    <button class="icon-btn" id="collapseAll2" title="Collapse All">
-                        <img src="assets/collapse-all-btn.svg" alt="Collapse All">
-                    </button>
-                </div>
-            </div>
-            <div class="config-body" id="configBody2">
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/network-share.svg" alt="Network" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Network Adapter</span>
-                            <span class="config-item-desc">25GbE Dual Port</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <label class="switch">
-                            <input type="checkbox" checked>
-                            <span class="slider"></span>
-                        </label>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/icon-left.svg" alt="Interface" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Interface</span>
-                            <span class="config-item-desc">eth0, eth1</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <label class="switch">
-                            <input type="checkbox" checked>
-                            <span class="slider"></span>
-                        </label>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- ================= 3-2-1-GO COUNTDOWN ================= -->
+<div class="cd" id="cd" hidden role="status" aria-live="assertive">
+  <div class="cdRing" id="cdRing"></div>
+  <div class="cdNum" id="cdNum">3</div>
+  <div class="cdSub" id="cdSub">Get ready</div>
+  <div class="cdSkip">Tap to skip</div>
+</div>
 
-        <!-- Configuration Section 3 -->
-        <div class="config-section">
-            <div class="config-header">
-                <div class="config-title">
-                    <img src="assets/ellipsis.svg" alt="Settings">
-                    <h3>Advanced Settings</h3>
-                </div>
-                <div class="config-actions">
-                    <button class="icon-btn" id="expandAll3" title="Expand All">
-                        <img src="assets/expand-all-btn.svg" alt="Expand All">
-                    </button>
-                    <button class="icon-btn" id="collapseAll3" title="Collapse All">
-                        <img src="assets/collapse-all-btn.svg" alt="Collapse All">
-                    </button>
-                </div>
-            </div>
-            <div class="config-body" id="configBody3">
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/alert-info-cir.svg" alt="Power" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Power Management</span>
-                            <span class="config-item-desc">Configure power settings</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <label class="switch">
-                            <input type="checkbox">
-                            <span class="slider"></span>
-                        </label>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-                <div class="config-item">
-                    <div class="config-item-left">
-                        <img src="assets/plus-add.svg" alt="Cooling" class="config-item-icon">
-                        <div class="config-item-info">
-                            <span class="config-item-name">Cooling</span>
-                            <span class="config-item-desc">Fan speed control</span>
-                        </div>
-                    </div>
-                    <div class="config-item-right">
-                        <label class="switch">
-                            <input type="checkbox" checked>
-                            <span class="slider"></span>
-                        </label>
-                        <button class="icon-btn">
-                            <img src="assets/pencil.svg" alt="Edit">
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- ================= PINK "WHERE IS MOMMY GOING?" DIALOG ================= -->
+<div class="modal" id="awayModal" hidden>
+  <div class="sheet pinkSheet" role="dialog" aria-label="Where is Mommy going">
+    <svg class="awayArt" viewBox="0 0 64 64" aria-hidden="true"><use href="#art-away"/></svg>
+    <h2>Mommy left the house</h2>
+    <p class="awayAsk">Where is Mommy going?</p>
+    <div class="destGrid" id="destGrid"></div>
+    <p class="awayAsk">How long until Mommy is home?</p>
+    <div class="timeIn">
+      <label>Hours <input id="aH" type="number" min="0" max="23" inputmode="numeric"></label>
+      <label>Minutes <input id="aM" type="number" min="0" max="59" inputmode="numeric"></label>
     </div>
+    <div class="row">
+      <button class="pinkBtn" id="aStart"><svg class="ic"><use href="#ic-play"/></svg>Start away timer</button>
+      <button id="aCancel"><svg class="ic"><use href="#ic-close"/></svg>Cancel</button>
+    </div>
+  </div>
+</div>
 
-    <script>
-        // Notification Panel Toggle
-        const notificationBtn = document.getElementById('notificationBtn');
-        const notificationPanel = document.getElementById('notificationPanel');
-        const closeNotification = document.getElementById('closeNotification');
+<!-- ================= EDIT POPUP ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-label="Edit timer">
+    <h2><svg class="ic"><use href="#ic-edit"/></svg>Edit Timer</h2>
+    <label>Title <input id="eLabel" placeholder="Mommy will be back in"></label>
+    <label>What is Mommy doing <input id="eAct" placeholder="Folding laundry"></label>
+    <label>Picture <div class="icPick" id="icPick"></div></label>
+    <div class="timeIn">
+      <label>Hours <input id="eH" type="number" min="0" max="23" inputmode="numeric"></label>
+      <label>Minutes <input id="eM" type="number" min="0" max="59" inputmode="numeric"></label>
+    </div>
+    <div class="chips" id="presets"></div>
+    <label class="chk"><input type="checkbox" id="eStart" checked> Start counting right away</label>
+    <div class="row">
+      <button class="go" id="eSave"><svg class="ic"><use href="#ic-save"/></svg>Save</button>
+      <button id="eCancel"><svg class="ic"><use href="#ic-close"/></svg>Cancel</button>
+    </div>
+  </div>
+</div>
 
-        notificationBtn.addEventListener('click', () => {
-            notificationPanel.classList.toggle('open');
-        });
-
-        closeNotification.addEventListener('click', () => {
-            notificationPanel.classList.remove('open');
-        });
-
-        // Close notification panel when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!notificationPanel.contains(e.target) && !notificationBtn.contains(e.target)) {
-                notificationPanel.classList.remove('open');
-            }
-        });
-
-        // Notification Tabs
-        const tabs = document.querySelectorAll('.tab');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-            });
-        });
-
-        // Filter Dropdown
-        const filterDropdown = document.getElementById('filterDropdown');
-        filterDropdown.addEventListener('click', () => {
-            // Toggle dropdown menu (simplified for demo)
-            const span = filterDropdown.querySelector('span');
-            const currentText = span.textContent;
-            if (currentText === 'All (20)') {
-                span.textContent = 'Unread (5)';
-            } else if (currentText === 'Unread (5)') {
-                span.textContent = 'Products (12)';
-            } else {
-                span.textContent = 'All (20)';
-            }
-        });
-
-        // Product Dropdown
-        const productDropdown = document.getElementById('productDropdown');
-        productDropdown.addEventListener('click', () => {
-            // Toggle product selection (simplified for demo)
-            const span = productDropdown.querySelector('span');
-            const currentText = span.textContent;
-            if (currentText === 'PowerEdge R750 Server') {
-                span.textContent = 'PowerEdge R740 Server';
-            } else if (currentText === 'PowerEdge R740 Server') {
-                span.textContent = 'PowerEdge C6520 Server';
-            } else {
-                span.textContent = 'PowerEdge R750 Server';
-            }
-        });
-
-        // Expand/Collapse All
-        document.querySelectorAll('[id^="expandAll"]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const sectionId = btn.id.replace('expandAll', '');
-                const configBody = document.getElementById(`configBody${sectionId}`);
-                configBody.classList.remove('collapsed');
-            });
-        });
-
-        document.querySelectorAll('[id^="collapseAll"]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const sectionId = btn.id.replace('collapseAll', '');
-                const configBody = document.getElementById(`configBody${sectionId}`);
-                configBody.classList.add('collapsed');
-            });
-        });
-
-        // Action Buttons
-        document.querySelectorAll('.action-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const action = btn.textContent.trim() || btn.querySelector('img')?.alt;
-                if (action === 'Copy') {
-                    alert('Configuration copied to clipboard!');
-                } else if (action === 'Edit') {
-                    alert('Edit mode activated');
-                } else if (action === 'Save') {
-                    alert('Configuration saved successfully!');
-                }
-            });
-        });
-
-        // Edit Icon Buttons
-        document.querySelectorAll('.icon-btn').forEach(btn => {
-            if (btn.querySelector('img[alt="Edit"]')) {
-                btn.addEventListener('click', () => {
-                    alert('Edit this configuration item');
-                });
-            }
-        });
-
-        // Switch Toggles
-        document.querySelectorAll('.switch input').forEach(toggle => {
-            toggle.addEventListener('change', () => {
-                const isChecked = toggle.checked;
-                console.log(`Switch ${isChecked ? 'enabled' : 'disabled'}`);
-            });
-        });
-    </script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

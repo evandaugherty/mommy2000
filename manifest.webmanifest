@@ -1,0 +1,14 @@
+{
+  "name": "Mommy Radar",
+  "short_name": "Mommy Radar",
+  "description": "Where is Mommy? A kid-friendly radar and countdown timer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06140e",
+  "theme_color": "#06140e",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
