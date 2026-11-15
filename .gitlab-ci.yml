@@ -1,10 +1,7 @@
-image: alpine:latest
-
 pages:
   stage: deploy
   script:
-    - mkdir -p public
-    - cp Mommy_Tracker_App.html public/index.html
+    - echo "Deploying static site from public folder"
   artifacts:
     paths:
       - public
