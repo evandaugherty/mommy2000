@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42" height="28" viewBox="0 0 42 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="_base_switch_small">
+<rect id="Track" x="4" y="4" width="34" height="20" rx="10" fill="#C5D4E3"/>
+<path id="Handle" d="M21.5 14C21.5 18.1421 18.1421 21.5 14 21.5C9.85786 21.5 6.5 18.1421 6.5 14C6.5 9.85786 9.85786 6.5 14 6.5C18.1421 6.5 21.5 9.85786 21.5 14Z" fill="white" stroke="#40586D"/>
+</g>
+</svg>

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="DesignOS build 984721e">
+  <title>DSA Configuration · Unified Config</title>
+  <style>
+    :root {
+      /* Light theme tokens */
+      --color-background: #FFFFFF;
+      --color-background-secondary: #F5F7FA;
+      --color-background-tertiary: #EBEDF0;
+      --color-text-primary: #2C2C2C;
+      --color-text-secondary: #5A5A5A;
+      --color-text-tertiary: #7A7A7A;
+      --color-border: #D1D5DB;
+      --color-border-light: #E5E7EB;
+      --color-accent: #0063B8;
+      --color-accent-hover: #005099;
+      --color-success: #10B981;
+      --color-warning: #F59E0B;
+      --color-error: #EF4444;
+      --color-info: #3B82F6;
+      --color-surface-elevated: #FFFFFF;
+      --color-surface-overlay: rgba(0, 0, 0, 0.5);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-size-xs: 12px;
+      --font-size-sm: 14px;
+      --font-size-base: 16px;
+      --font-size-lg: 18px;
+      --font-size-xl: 20px;
+      --font-size-2xl: 24px;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 32px;
+      --spacing-2xl: 48px;
+    }
+
+    [data-theme="dark"] {
+      --color-background: #1A1A1A;
+      --color-background-secondary: #242424;
+      --color-background-tertiary: #2D2D2D;
+      --color-text-primary: #E5E5E5;
+      --color-text-secondary: #A3A3A3;
+      --color-text-tertiary: #737373;
+      --color-border: #404040;
+      --color-border-light: #4A4A4A;
+      --color-surface-elevated: #262626;
+      --color-surface-overlay: rgba(0, 0, 0, 0.7);
+    }
+
+    [data-access-more-contrast="on"] {
+      --color-text-primary: #000000;
+      --color-text-secondary: #1A1A1A;
+      --color-border: #000000;
+    }
+
+    [data-theme="dark"][data-access-more-contrast="on"] {
+      --color-text-primary: #FFFFFF;
+      --color-text-secondary: #E5E5E5;
+      --color-border: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      background-color: var(--color-background);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .app-container {
+      display: grid;
+      grid-template-columns: 280px 1fr 360px;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      gap: 0;
+    }
+
+    /* Header */
+    .header {
+      grid-column: 1 / -1;
+      background-color: var(--color-surface-elevated);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .product-family {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .product-name-editable {
+      font-size: var(--font-size-base);
+      color: var(--color-text-secondary);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-background-secondary);
+      cursor: text;
+    }
+
+    .product-name-editable:focus {
+      outline: 2px solid var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .validation-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background-color: var(--color-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .toggle-switch.active {
+      background-color: var(--color-accent);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(20px);
+    }
+
+    /* Navigation */
+    .navigation {
+      grid-column: 1;
+      grid-row: 2;
+      background-color: var(--color-background-secondary);
+      border-right: 1px solid var(--color-border);
+      padding: var(--spacing-md);
+      overflow-y: auto;
+    }
+
+    .nav-category {
+      padding: var(--spacing-sm) var(--spacing-md);
+      margin-bottom: var(--spacing-xs);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.15s;
+    }
+
+    .nav-category:hover {
+      background-color: var(--color-background-tertiary);
+    }
+
+    .nav-category.active {
+      background-color: var(--color-accent);
+      color: white;
+    }
+
+    .nav-category .status {
+      font-size: var(--font-size-xs);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-background-tertiary);
+    }
+
+    .nav-category.active .status {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-category.complete .status {
+      background-color: var(--color-success);
+      color: white;
+    }
+
+    .nav-category.incomplete .status {
+      background-color: var(--color-warning);
+      color: white;
+    }
+
+    /* Main content */
+    .main-content {
+      grid-column: 2;
+      grid-row: 2;
+      padding: var(--spacing-lg);
+      overflow-y: auto;
+      background-color: var(--color-background);
+    }
+
+    .section-title {
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      color: var(--color-text-primary);
+    }
+
+    /* Options grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .option-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      background-color: var(--color-surface-elevated);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .option-card.selected {
+      border-color: var(--color-accent);
+      background-color: var(--color-background-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-part-number {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .option-description {
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .option-distinction {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-sm);
+      padding: var(--spacing-xs);
+      background-color: var(--color-background-secondary);
+      border-radius: var(--radius-sm);
+    }
+
+    .option-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .option-price {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .option-availability {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .availability-badge {
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+    }
+
+    .availability-badge.in-stock {
+      background-color: #D1FAE5;
+      color: #065F46;
+    }
+
+    .availability-badge.limited {
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+
+    .availability-badge.out-of-stock {
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+
+    /* Bill of Materials */
+    .bom-section {
+      margin-top: var(--spacing-2xl);
+    }
+
+    .bom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--font-size-sm);
+    }
+
+    .bom-table th {
+      text-align: left;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-bottom: 2px solid var(--color-border);
+      color: var(--color-text-secondary);
+      font-weight: 600;
+      font-size: var(--font-size-xs);
+    }
+
+    .bom-table td {
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-bottom: 1px solid var(--color-border-light);
+      color: var(--color-text-primary);
+    }
+
+    .bom-row:hover {
+      background-color: var(--color-background-secondary);
+    }
+
+    .bom-row.changed {
+      background-color: #FEF3C7;
+    }
+
+    .bom-row.error {
+      background-color: #FEE2E2;
+    }
+
+    .origin-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+    }
+
+    .origin-badge.user {
+      background-color: var(--color-background-tertiary);
+      color: var(--color-text-secondary);
+    }
+
+    .origin-badge.system {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .origin-badge.model {
+      background-color: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .validation-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+    }
+
+    .validation-badge.valid {
+      background-color: #D1FAE5;
+      color: #065F46;
+    }
+
+    .validation-badge.pending {
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+
+    .validation-badge.invalid {
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+
+    /* Price freshness */
+    .price-freshness {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .freshness-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .freshness-indicator.fresh {
+      background-color: var(--color-success);
+    }
+
+    .freshness-indicator.stale {
+      background-color: var(--color-warning);
+    }
+
+    .freshness-indicator.expired {
+      background-color: var(--color-error);
+    }
+
+    .as-of-date {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    /* Auto-change explanation */
+    .auto-change-explanation {
+      margin-top: var(--spacing-xs);
+      padding: var(--spacing-sm);
+      background-color: #FEF3C7;
+      border-left: 3px solid var(--color-warning);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      color: #92400E;
+    }
+
+    /* Validation error */
+    .validation-error {
+      margin-top: var(--spacing-xs);
+      padding: var(--spacing-sm);
+      background-color: #FEE2E2;
+      border-left: 3px solid var(--color-error);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      color: #991B1B;
+    }
+
+    .validation-error .error-action {
+      margin-top: var(--spacing-xs);
+      font-weight: 500;
+    }
+
+    /* Right panel */
+    .right-panel {
+      grid-column: 3;
+      grid-row: 2;
+      background-color: var(--color-background-secondary);
+      border-left: 1px solid var(--color-border);
+      padding: var(--spacing-md);
+      overflow-y: auto;
+    }
+
+    .panel-section {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .panel-title {
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-md);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Running total */
+    .running-total {
+      background-color: var(--color-surface-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .total-row.main {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      padding-top: var(--spacing-sm);
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .total-label {
+      color: var(--color-text-secondary);
+    }
+
+    .total-value {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    /* Attach recommendations */
+    .attach-recommendation {
+      background-color: var(--color-surface-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .attach-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .attach-name {
+      font-weight: 600;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+    }
+
+    .attach-reason {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .attach-actions {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+
+    .btn {
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-background-tertiary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-border);
+    }
+
+    /* Validation summary */
+    .validation-summary {
+      background-color: var(--color-surface-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+    }
+
+    .validation-status {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .status-indicator.valid {
+      background-color: var(--color-success);
+    }
+
+    .status-indicator.invalid {
+      background-color: var(--color-error);
+    }
+
+    .status-indicator.incomplete {
+      background-color: var(--color-warning);
+    }
+
+    .validation-message {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      grid-column: 1 / -1;
+      background-color: var(--color-surface-elevated);
+      border-top: 1px solid var(--color-border);
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      display: flex;
+      gap: var(--spacing-lg);
+    }
+
+    .footer-info {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    /* VA Panel */
+    .va-panel {
+      position: fixed;
+      right: var(--spacing-lg);
+      bottom: var(--spacing-lg);
+      width: 400px;
+      max-height: 600px;
+      background: radial-gradient(65.56% 65.56%, #FFFFFF 0, #EFF2FD 100%);
+      border-radius: 32px 0 0 32px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    [data-theme="dark"] .va-panel {
+      background: radial-gradient(65.56% 65.56%, #1A1A1A 0, #0F172A 100%);
+    }
+
+    .va-header {
+      padding: var(--spacing-md);
+      background: linear-gradient(135deg, #C41F67, #561FC4, #0063B8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .va-title {
+      color: white;
+      font-weight: 600;
+      font-size: var(--font-size-sm);
+    }
+
+    .va-close {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: var(--font-size-lg);
+    }
+
+    .va-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .va-message {
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      max-width: 85%;
+    }
+
+    .va-message.assistant {
+      background-color: var(--color-background-secondary);
+      align-self: flex-start;
+    }
+
+    .va-message.user {
+      background-color: var(--color-accent);
+      color: white;
+      align-self: flex-end;
+    }
+
+    .va-suggestions {
+      padding: var(--spacing-md);
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+
+    .va-suggestion {
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #C41F67, #561FC4, #0063B8) 1;
+      border-radius: var(--radius-sm);
+      background: none;
+      cursor: pointer;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-primary);
+    }
+
+    .va-input-area {
+      padding: var(--spacing-md);
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+
+    .va-input {
+      flex: 1;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border: 1px solid var(--color-border);
+      border-radius: 32px 0 0 32px;
+      font-size: var(--font-size-sm);
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+    }
+
+    .va-input:focus {
+      outline: 2px solid var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .va-send {
+      padding: var(--spacing-sm) var(--spacing-lg);
+      background: linear-gradient(135deg, #C41F67, #561FC4, #0063B8);
+      border: none;
+      border-radius: 0 32px 32px 0;
+      color: white;
+      cursor: pointer;
+      font-size: var(--font-size-sm);
+    }
+
+    /* Notes */
+    [data-note] {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+      font-style: italic;
+    }
+
+    /* Reduced motion */
+    [data-access-reduced-motion="on"] * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .app-container {
+        grid-template-columns: 240px 1fr;
+      }
+      .right-panel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+      }
+      .navigation {
+        grid-column: 1;
+        grid-row: 2;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .main-content {
+        grid-column: 1;
+        grid-row: 3;
+      }
+      .va-panel {
+        width: calc(100% - var(--spacing-lg) * 2);
+        right: var(--spacing-lg);
+        left: var(--spacing-lg);
+        bottom: var(--spacing-md);
+        max-height: 50vh;
+      }
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+      background-color: var(--color-background-tertiary);
+      border-radius: var(--radius-sm);
+      animation: skeleton-loading 1.5s ease-in-out infinite;
+    }
+
+    @keyframes skeleton-loading {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    [data-access-reduced-motion="on"] .skeleton {
+      animation: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div>
+          <div class="product-family">PowerEdge R760</div>
+          <div class="product-name-editable" contenteditable="true" data-note="Product name persists across pages and exports (F-36, F-44)">Database server</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="validation-toggle">
+          <span>Auto-validate</span>
+          <div class="toggle-switch" id="validationToggle" data-note="Sellers turn off auto-validation to avoid slowdown (F-39)"></div>
+        </div>
+        <button class="btn btn-primary" id="validateBtn">Validate</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+      <div class="nav-category complete" data-category="cpu">
+        <span>CPU</span>
+        <span class="status">✓</span>
+      </div>
+      <div class="nav-category active" data-category="memory">
+        <span>Memory</span>
+        <span class="status">2/4</span>
+      </div>
+      <div class="nav-category incomplete" data-category="storage">
+        <span>Storage</span>
+        <span class="status">0/2</span>
+      </div>
+      <div class="nav-category incomplete" data-category="networking">
+        <span>Networking</span>
+        <span class="status">0/1</span>
+      </div>
+      <div class="nav-category incomplete" data-category="power">
+        <span>Power</span>
+        <span class="status">0/2</span>
+      </div>
+      <div class="nav-category incomplete" data-category="software">
+        <span>Software</span>
+        <span class="status">0/1</span>
+      </div>
+      <div class="nav-category incomplete" data-category="services">
+        <span>Services</span>
+        <span class="status">0/3</span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h2 class="section-title">Memory Configuration</h2>
+      <p style="margin-bottom: var(--spacing-lg); color: var(--color-text-secondary);" data-note="Component-level lead time and quantity available visible during configuration (F-40)">
+        Select memory modules for your workload. Lead times and availability shown per component.
+      </p>
+
+      <div class="options-grid">
+        <div class="option-card selected" data-option="memory-1">
+          <div class="option-part-number">AA654321</div>
+          <div class="option-description">32GB RDIMM DDR5-4800</div>
+          <div class="option-distinction" data-note="Option distinction data visible inline (GSF-01)">
+            CAS latency 22 at 4800 MT/s. Suitable for general workloads.
+          </div>
+          <div class="option-meta">
+            <div class="option-price">$245.00</div>
+            <div class="option-availability">
+              <span class="availability-badge in-stock">In Stock</span>
+              <span>Lead time: 2-3 days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="option-card" data-option="memory-2">
+          <div class="option-part-number">AA654322</div>
+          <div class="option-description">32GB RDIMM DDR5-5600</div>
+          <div class="option-distinction" data-note="Option distinction explains workload fit (GSF-01)">
+            CAS latency 20 at 5600 MT/s. For VDI workloads with 500+ concurrent sessions, lower latency reduces I/O wait.
+          </div>
+          <div class="option-meta">
+            <div class="option-price">$285.00</div>
+            <div class="option-availability">
+              <span class="availability-badge limited">Limited</span>
+              <span>Lead time: 5-7 days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="option-card" data-option="memory-3">
+          <div class="option-part-number">AA654323</div>
+          <div class="option-description">64GB RDIMM DDR5-4800</div>
+          <div class="option-distinction">
+            Higher capacity for memory-intensive workloads. CAS latency 22 at 4800 MT/s.
+          </div>
+          <div class="option-meta">
+            <div class="option-price">$485.00</div>
+            <div class="option-availability">
+              <span class="availability-badge in-stock">In Stock</span>
+              <span>Lead time: 2-3 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill of Materials -->
+      <div class="bom-section">
+        <h3 class="section-title" style="font-size: var(--font-size-lg);">Current Configuration</h3>
+        <table class="bom-table">
+          <thead>
+            <tr>
+              <th>Origin</th>
+              <th>Part Number</th>
+              <th>Description</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Extended</th>
+              <th>Validation</th>
+              <th>Freshness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bom-row" data-line="cpu-1">
+              <td><span class="origin-badge user">User</span></td>
+              <td>AA123456</td>
+              <td>Intel Xeon Gold 6430</td>
+              <td>2</td>
+              <td>$3,450.00</td>
+              <td>$6,900.00</td>
+              <td><span class="validation-badge valid">Valid</span></td>
+              <td>
+                <div class="price-freshness">
+                  <span class="freshness-indicator fresh"></span>
+                  <span class="as-of-date">As of 2026-10-23</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="bom-row changed" data-line="memory-1">
+              <td><span class="origin-badge system">System</span></td>
+              <td>AA654321</td>
+              <td>32GB RDIMM DDR5-4800</td>
+              <td>4</td>
+              <td>$245.00</td>
+              <td>$980.00</td>
+              <td><span class="validation-badge valid">Valid</span></td>
+              <td>
+                <div class="price-freshness">
+                  <span class="freshness-indicator fresh"></span>
+                  <span class="as-of-date">As of 2026-10-23</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="bom-row changed" data-line="memory-2">
+              <td colspan="8">
+                <div class="auto-change-explanation" data-note="Auto-change explanation visible inline (GSF-05)">
+                  Auto-changed from 32GB RDIMM DDR5-5600 (AA654322) to 32GB RDIMM DDR5-4800 (AA654321) due to CPU compatibility constraint with selected Intel Xeon Gold 6430.
+                  <button class="btn btn-secondary" style="margin-top: var(--spacing-xs); font-size: var(--font-size-xs);">Revert</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Right Panel -->
+    <aside class="right-panel">
+      <div class="panel-section">
+        <h4 class="panel-title">Running Total</h4>
+        <div class="running-total">
+          <div class="total-row">
+            <span class="total-label">Subtotal</span>
+            <span class="total-value">$7,880.00</span>
+          </div>
+          <div class="total-row main">
+            <span class="total-label">Total</span>
+            <span class="total-value">$7,880.00</span>
+          </div>
+          <div class="price-freshness" style="margin-top: var(--spacing-sm);">
+            <span class="freshness-indicator fresh"></span>
+            <span class="as-of-date">Pricing as of 2026-10-23 14:30 UTC</span>
+          </div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: var(--spacing-xs);" data-note="Price contingency visible (GSF-11)">
+            Contingent on: Opportunity OPP-12345, Volume tier 10-50 units, Segment Enterprise
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h4 class="panel-title">Attach Recommendations</h4>
+        <div class="attach-recommendation" data-note="Attach with reason, not upsell page (driver 6)">
+          <div class="attach-header">
+            <span class="attach-name">ProSupport Plus</span>
+            <span class="option-price">$1,250.00</span>
+          </div>
+          <div class="attach-reason">
+            Recommended for 24/7 priority support and accidental damage protection for production workloads.
+          </div>
+          <div class="attach-actions">
+            <button class="btn btn-primary">Add</button>
+            <button class="btn btn-secondary">Decline</button>
+          </div>
+        </div>
+        <div class="attach-recommendation">
+          <div class="attach-header">
+            <span class="attach-name">Deployment Services</span>
+            <span class="option-price">$850.00</span>
+          </div>
+          <div class="attach-reason">
+            Professional installation and configuration recommended for rack deployments.
+          </div>
+          <div class="attach-actions">
+            <button class="btn btn-primary">Add</button>
+            <button class="btn btn-secondary">Decline</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h4 class="panel-title">Validation Status</h4>
+        <div class="validation-summary">
+          <div class="validation-status">
+            <span class="status-indicator incomplete"></span>
+            <span class="validation-message">Configuration incomplete: 4 required choices remaining</span>
+          </div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: var(--spacing-sm);">
+            Missing: Storage (2), Networking (1), Power (2), Software (1)
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="footer-info">
+          <span data-note="Group identity visible (F-38)">Group: Production Servers (3 of 8)</span>
+        </div>
+        <div class="footer-info">
+          Configuration ID: CFG-20261023-001
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-secondary">Save Draft</button>
+        <button class="btn btn-primary" id="commitBtn">Commit Quote</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VA Panel -->
+  <div class="va-panel" id="vaPanel">
+    <div class="va-header">
+      <span class="va-title">Configuration Assistant</span>
+      <button class="va-close" id="vaClose">×</button>
+    </div>
+    <div class="va-messages" id="vaMessages">
+      <div class="va-message assistant">
+        I can help you with this configuration. Ask me about option differences, compatibility, or pricing.
+      </div>
+    </div>
+    <div class="va-suggestions">
+      <button class="va-suggestion">Explain memory options</button>
+      <button class="va-suggestion">Check compatibility</button>
+      <button class="va-suggestion">Pricing breakdown</button>
+    </div>
+    <div class="va-input-area">
+      <input type="text" class="va-input" id="vaInput" placeholder="Ask about this configuration...">
+      <button class="va-send" id="vaSend">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // State management
+    const state = {
+      view: 'seller',
+      productType: 'simple',
+      validationEnabled: false,
+      simulation: null,
+      configuration: {
+        productId: 'R760',
+        productName: 'Database server',
+        lines: [
+          { id: 'cpu-1', origin: 'user', partNumber: 'AA123456', description: 'Intel Xeon Gold 6430', quantity: 2, unitPrice: 3450, validation: 'valid', freshness: 'fresh' },
+          { id: 'memory-1', origin: 'system', partNumber: 'AA654321', description: '32GB RDIMM DDR5-4800', quantity: 4, unitPrice: 245, validation: 'valid', freshness: 'fresh', autoChanged: true, previousPart: 'AA654322' }
+        ],
+        total: 7880,
+        pricingAsOf: '2026-10-23T14:30:00Z',
+        dealContext: { opportunity: 'OPP-12345', volumeTier: '10-50', segment: 'Enterprise' }
+      }
+    };
+
+    // Presenter configuration
+    window.PRESENTER = {
+      groups: [
+        { name: 'view', label: 'View as', attr: 'data-view', options: ['Seller', 'Buyer', 'Partner', 'Approver'] },
+        { name: 'product-type', label: 'Product type', attr: 'data-context-product-type', about: 'situation', options: ['Simple (node)', 'Guided journey (rack)'] }
+      ],
+      simulate: [
+        { name: 'expiry', label: 'Price expired', description: 'the price hold has expired while the seller is working — the commit control becomes a refresh, and the expired price is still visible, marked expired, with the new price beside it once refreshed' },
+        { name: 'validation-fail', label: 'Validation failure', description: 'the validation service timed out after a change — the outcome is unknown, the validation mark has left, and retrying does not create a duplicate' },
+        { name: 'auto-change', label: 'Auto-change', description: 'the engine auto-changed a dependent option after a selection — the changed line highlights, the explanation appears beside it, and the previous selection is recoverable' },
+        { name: 'stale-config', label: 'Stale configuration', description: 'a saved configuration opened days later — prices may have moved, availability may have changed, and every volatile value shows its as-of date with anything that changed flagged' },
+        { name: 'deal-price', label: 'Deal-context pricing', description: 'the pricing engine has returned deal-context pricing for this customer — the price shown reflects opportunity, volume and segment, not the list price' },
+        { name: 'price-stale', label: 'Price freshness warning', description: 'a component price has crossed the freshness threshold — the stability indicator has changed and the system recommends refreshing before commit' }
+      ],
+      people: {
+        seller: [
+          { value: 'nneka', label: 'Nneka Okonkwo · inside sales, ISG servers', about: 'medium enterprise account, Lagos; under quota pressure with quarter closing; configures 6–8 servers a week; single-monitor laptop, DSA; has auto-validation turned off', access: [] },
+          { value: 'tomas', label: 'Tomás Herrera · channel account manager', about: 'mid-tier VAR partner, Mexico City; manages 30+ partners; uses tied SKUs daily for routing; on a call while configuring; laptop, DSC', access: [] }
+        ],
+        buyer: [
+          { value: 'lars', label: 'Lars Engström · IT procurement specialist', about: 'replacing eight rack servers before a lease ends in 90 days; 200-person manufacturing firm, Göteborg; has a detailed RFP but no Dell product expertise; laptop', access: [] },
+          { value: 'aisha', label: 'Aisha Qureshi · finance approver', about: 'signs off on infrastructure purchases over $250K; reviews on a tablet between meetings; Dubai; every price must show when it was set and what it is contingent on', access: [] }
+        ],
+        partner: [
+          { value: 'tomas-partner', label: 'Tomás Herrera · channel account manager (partner view)', about: 'same person as the seller view, but now seen from the partner margin structure; configuring for a customer', access: [] }
+        ],
+        approver: [
+          { value: 'priya', label: 'Priya Menon · deal desk analyst', about: 'enterprise, Bengaluru; reviews quotes for margin and compliance; quarter closes Friday; desktop with two monitors, DSA beside Salesforce; every price carries freshness and contingency', access: [] }
+        ]
+      },
+      access: [
+        { name: 'reduced-motion', label: 'Reduced motion' },
+        { name: 'more-contrast', label: 'More contrast' }
+      ],
+      scene: {
+        about: 'Three people on one configuration — a seller builds it, a buyer reviews it, an approver checks the numbers',
+        cast: [
+          { id: 'seller-lagos', view: 'seller', person: 'nneka', label: 'Nneka · seller', place: 'Lagos', time: '14:30', device: 'laptop', connection: 'broadband', locale: 'en-NG' },
+          { id: 'buyer-goteborg', view: 'buyer', person: 'lars', label: 'Lars · buyer', place: 'Göteborg', time: '14:30', device: 'laptop', locale: 'sv-SE', live: true },
+          { id: 'approver-bengaluru', view: 'approver', person: 'priya', label: 'Priya · deal desk', place: 'Bengaluru', time: '18:00', device: 'desktop', locale: 'en-IN', live: false }
+        ],
+        beats: [
+          {
+            label: 'The seller builds',
+            description: 'Nneka selects a memory option and the system explains why it fits this workload; she renames the product "database server" and the name persists in the configuration header',
+            acts: [
+              { pane: 'seller-lagos', do: 'click', target: '#memory-option-2', say: 'selecting the 32GB RDIMM for the VDI workload' }
+            ]
+          },
+          {
+            label: 'The buyer checks',
+            description: 'Lars opens the same configuration and sees the same facts, with the same as-of date and the same product name, and every price carries its freshness',
+            acts: [
+              { pane: 'buyer-goteborg', do: 'click', target: '#refresh-config', say: 'refreshing to see what Nneka changed' }
+            ]
+          },
+          {
+            label: 'The approver catches up',
+            description: 'Priya opens the quote hours later and sees what changed since she last looked, with nothing stale unmarked and every price showing when it was set and what moved',
+            acts: [
+              { pane: 'approver-bengaluru', do: 'click', target: '#review-changes', say: 'reviewing what changed since her last look' }
+            ]
+          }
+        ],
+        reset: function () { /* return the shared state to the start */ }
+      },
+      onShared: function (state, from) { /* apply another pane's or window's change to the one state */ },
+      onPresence: function (list, where) { /* show who else is in the deal and what they are doing; where.me is this pane */ },
+      onChange: function (name, value, first) {
+        if (name === 'view') {
+          state.view = value;
+          updateViewPermissions();
+        }
+        if (name === 'product-type') {
+          state.productType = value === 'Simple (node)' ? 'simple' : 'guided';
+          updateProductType();
+        }
+        if (name === 'sim-expiry') {
+          simulateExpiry();
+        }
+        if (name === 'sim-validation-fail') {
+          simulateValidationFail();
+        }
+        if (name === 'sim-auto-change') {
+          simulateAutoChange();
+        }
+        if (name === 'sim-stale-config') {
+          simulateStaleConfig();
+        }
+        if (name === 'sim-deal-price') {
+          simulateDealPrice();
+        }
+        if (name === 'sim-price-stale') {
+          simulatePriceStale();
+        }
+        if (name === 'access-reduced-motion') {
+          document.documentElement.setAttribute('data-access-reduced-motion', value === 'on' ? 'on' : 'off');
+        }
+        if (name === 'access-more-contrast') {
+          document.documentElement.setAttribute('data-access-more-contrast', value === 'on' ? 'on' : 'off');
+        }
+      }
+    };
+
+    // DOM Elements
+    const validationToggle = document.getElementById('validationToggle');
+    const validateBtn = document.getElementById('validateBtn');
+    const commitBtn = document.getElementById('commitBtn');
+    const vaPanel = document.getElementById('vaPanel');
+    const vaClose = document.getElementById('vaClose');
+    const vaInput = document.getElementById('vaInput');
+    const vaSend = document.getElementById('vaSend');
+    const vaMessages = document.getElementById('vaMessages');
+
+    // Event Listeners
+    validationToggle.addEventListener('click', () => {
+      state.validationEnabled = !state.validationEnabled;
+      validationToggle.classList.toggle('active', state.validationEnabled);
+    });
+
+    validateBtn.addEventListener('click', () => {
+      // Simulate validation
+      validateBtn.textContent = 'Validating...';
+      setTimeout(() => {
+        validateBtn.textContent = 'Validate';
+        // Update validation badges
+        document.querySelectorAll('.validation-badge.pending').forEach(badge => {
+          badge.classList.remove('pending');
+          badge.classList.add('valid');
+          badge.textContent = 'Valid';
+        });
+      }, 1500);
+    });
+
+    commitBtn.addEventListener('click', () => {
+      if (state.simulation === 'expiry') {
+        // Show refresh button instead
+        commitBtn.textContent = 'Refresh Price';
+        commitBtn.classList.remove('btn-primary');
+        commitBtn.classList.add('btn-secondary');
+      } else {
+        commitBtn.textContent = 'Quote committed';
+        setTimeout(() => {
+          commitBtn.textContent = 'Commit Quote';
+          commitBtn.classList.add('btn-primary');
+          commitBtn.classList.remove('btn-secondary');
+        }, 2000);
+      }
+    });
+
+    // Option card selection
+    document.querySelectorAll('.option-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+      });
+    });
+
+    // Navigation
+    document.querySelectorAll('.nav-category').forEach(category => {
+      category.addEventListener('click', () => {
+        document.querySelectorAll('.nav-category').forEach(c => c.classList.remove('active'));
+        category.classList.add('active');
+      });
+    });
+
+    // VA Panel
+    vaClose.addEventListener('click', () => {
+      vaPanel.style.display = 'none';
+    });
+
+    vaSend.addEventListener('click', sendVaMessage);
+    vaInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendVaMessage();
+    });
+
+    document.querySelectorAll('.va-suggestion').forEach(btn => {
+      btn.addEventListener('click', () => {
+        vaInput.value = btn.textContent;
+        sendVaMessage();
+      });
+    });
+
+    function sendVaMessage() {
+      const message = vaInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'va-message user';
+      userMsg.textContent = message;
+      vaMessages.appendChild(userMsg);
+
+      vaInput.value = '';
+
+      // Simulate response
+      setTimeout(() => {
+        const assistantMsg = document.createElement('div');
+        assistantMsg.className = 'va-message assistant';
+        
+        // Generate contextual response based on message
+        let response = '';
+        if (message.toLowerCase().includes('memory')) {
+          response = 'The 32GB RDIMM-A (AA654321) has a CAS latency of 22 at 4800 MT/s; the 32GB RDIMM-B (AA654322) has CAS 20 at 5600 MT/s. For VDI workloads with 500+ concurrent sessions, the lower latency of the RDIMM-B reduces I/O wait — that\'s from the BOM metadata for this product family.';
+        } else if (message.toLowerCase().includes('price') || message.toLowerCase().includes('pricing')) {
+          response = 'Based on your 40-site rollout, you\'re above the volume threshold where the deal-context price drops by a tier. Adding 2 more units would cross the next threshold — but the pricing shown is contingent on this opportunity (OPP-12345) and this segment (Enterprise).';
+        } else if (message.toLowerCase().includes('valid') || message.toLowerCase().includes('check')) {
+          response = 'I can\'t confirm this configuration is valid — only the configuration engine does that, and it hasn\'t checked yet. The validate button is in the toolbar.';
+        } else {
+          response = 'I can help you understand option differences, check compatibility, or explain pricing. What would you like to know?';
+        }
+        
+        assistantMsg.textContent = response;
+        vaMessages.appendChild(assistantMsg);
+        vaMessages.scrollTop = vaMessages.scrollHeight;
+      }, 500);
+    }
+
+    // View permissions
+    function updateViewPermissions() {
+      // Adjust UI based on view (seller, buyer, partner, approver)
+      // This is a placeholder for the actual permission logic
+    }
+
+    function updateProductType() {
+      // Adjust UI based on product type (simple vs guided journey)
+      // This is a placeholder for the actual product type logic
+    }
+
+    // Simulations
+    function simulateExpiry() {
+      state.simulation = 'expiry';
+      document.querySelectorAll('.freshness-indicator.fresh').forEach(indicator => {
+        indicator.classList.remove('fresh');
+        indicator.classList.add('expired');
+      });
+      document.querySelectorAll('.as-of-date').forEach(date => {
+        date.textContent = 'EXPIRED - was 2026-10-20';
+      });
+    }
+
+    function simulateValidationFail() {
+      state.simulation = 'validation-fail';
+      document.querySelectorAll('.validation-badge.valid').forEach(badge => {
+        badge.classList.remove('valid');
+        badge.classList.add('pending');
+        badge.textContent = 'Pending';
+      });
+    }
+
+    function simulateAutoChange() {
+      state.simulation = 'auto-change';
+      // The auto-change explanation is already visible in the HTML
+      document.querySelector('.bom-row.changed').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function simulateStaleConfig() {
+      state.simulation = 'stale-config';
+      document.querySelectorAll('.as-of-date').forEach(date => {
+        date.textContent = 'As of 2026-10-15 (3 days old)';
+      });
+      document.querySelectorAll('.freshness-indicator.fresh').forEach(indicator => {
+        indicator.classList.remove('fresh');
+        indicator.classList.add('stale');
+      });
+    }
+
+    function simulateDealPrice() {
+      state.simulation = 'deal-price';
+      // Show deal-context pricing indicator
+      const totalValue = document.querySelector('.total-row.main .total-value');
+      totalValue.textContent = '$7,450.00 (Deal Price)';
+      totalValue.style.color = 'var(--color-success)';
+    }
+
+    function simulatePriceStale() {
+      state.simulation = 'price-stale';
+      document.querySelectorAll('.freshness-indicator.fresh').forEach(indicator => {
+        indicator.classList.remove('fresh');
+        indicator.classList.add('stale');
+      });
+      const warning = document.createElement('div');
+      warning.style.cssText = 'background-color: #FEF3C7; color: #92400E; padding: 8px; border-radius: 4px; font-size: 12px; margin-top: 8px;';
+      warning.textContent = '⚠ Price has changed. Refresh before committing.';
+      document.querySelector('.running-total').appendChild(warning);
+    }
+
+    // Initialize
+    document.documentElement.setAttribute('data-view', state.view);
+    document.documentElement.setAttribute('data-context-product-type', state.productType);
+  </script>
+
+  <!-- Presenter Component (KIT 10P) would be pasted here -->
+  <!-- For this build, the presenter configuration is in window.PRESENTER above -->
+</body>
+</html>
