@@ -4,7 +4,7 @@ pages:
   stage: deploy
   script:
     - mkdir -p public
-    - cp index.html public/
+    - cp Mommy_Tracker_App.html public/index.html
   artifacts:
     paths:
       - public
